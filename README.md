@@ -4,7 +4,7 @@ This fork of [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) (upstre
 
 ## How Loom uses the kit
 
-Loom starts its Claude Code agents with `--plugin-dir /kit`. Each agent has one role, set in the environment variable `LOOM_ROLE`: `slicer`, `refiner` or `implementer`. The task text for the agent is in `LOOM_BRIEF`. The `loom kit` commands inspect the pinned kit and check its version. The hooks in `hooks/hooks.json` call `loom kit hook <event>` through the shim `hooks/run-hook.cmd`. The role overlays in `overlay/` (`common.md` plus one file per role) are added to the agent's context by the session-start hook. Building runs in Loom, not in a BMad skill: the planning skills end with a ticket that Loom picks up.
+Loom starts its Claude Code agents with `--plugin-dir /kit`. Each agent has one role, set in the environment variable `LOOM_ROLE`: `slicer`, `refiner` or `implementer`. `LOOM_BRIEF` is the path of a read-only JSON file, the brief, that Loom builds from the planning repo. It holds the role, the story's key, title, file and criteria, the resolved design and plan paths (or the slicer's output folder and epic), and the name of the decider tool. The `loom kit` commands inspect the pinned kit and check its version. The hooks in `hooks/hooks.json` call `loom kit hook <event>` through the shim `hooks/run-hook.cmd`. The role overlays in `overlay/` (`common.md` plus one file per role) are added to the agent's context by the session-start hook. Building runs in Loom, not in a BMad skill: the planning skills end with a ticket that Loom picks up.
 
 ## Install for planning
 
@@ -89,7 +89,8 @@ Relative to upstream `v7.0.0`. Each line is a changed path or glob, with why.
 
 ---
 
-![BMad Method v7 — One Chief of Staff. Specialist Agents. An Open Ecosystem of Modules.](docs/images/banner-bmad-method-v7.jpg)
+_The text below is upstream BMad's README. It describes upstream BMad and its `npx` installs, which do not install this kit._
+
 
 
 [![Docs](https://img.shields.io/badge/Docs-docs.bmad--method.org-blue)](https://docs.bmad-method.org/)
@@ -115,7 +116,6 @@ Coding assistants are effective at implementation, but they often turn unstated 
 
 [See how much planning a change needs →](https://docs.bmad-method.org/start/how-bmad-works/)
 
-![BMad v7 overview: the BMad Agent coordinates everything as your Chief of Staff across both the Fast Lane (small changes straight to a story) and Full Depth (Mary to clarify, John, Sally, and Winston to plan and design, and Sofia to slice), expanding with optional and custom modules](docs/images/bmad-v7-overview.jpg)
 
 _Start anywhere. Use BMad end to end, or carry its briefs, specifications, and architecture into your existing delivery workflow._
 
