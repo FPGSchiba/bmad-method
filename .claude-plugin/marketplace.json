@@ -1,0 +1,11 @@
+{
+  "name": "loom-kit",
+  "owner": { "name": "FPGSchiba" },
+  "plugins": [
+    {
+      "name": "loom-kit",
+      "source": "./",
+      "description": "The Loom workflow kit: BMad Method planning skills and superpowers delivery skills."
+    }
+  ]
+}

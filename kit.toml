@@ -1,0 +1,6 @@
+[upstream]
+bmad = "v7.0.0"
+
+[vendor]
+superpowers = "v7.0.2"
+superpowers_repo = "https://github.com/obra/superpowers"
