@@ -2,7 +2,9 @@
   "name": "loom-kit",
   "version": "1.0.0",
   "description": "The Loom workflow kit: BMad Method planning skills and superpowers delivery skills, pinned for Loom's agents.",
-  "author": { "name": "FPGSchiba" },
+  "author": {
+    "name": "FPGSchiba"
+  },
   "license": "MIT",
   "repository": "https://github.com/FPGSchiba/bmad-method",
   "skills": [
