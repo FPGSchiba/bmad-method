@@ -22,6 +22,7 @@ risk = "low" # low | medium | high
 # references = ["design — _bmad-output/initiative-checkout/ux-system-checkout/DESIGN.md", "design — _bmad-output/initiative-checkout/tickets/epic-checkout/ux-epic-checkout/EXPERIENCE.md#cart-flow", "design — _bmad-output/initiative-checkout/tickets/epic-checkout/ux-epic-checkout/mockups/cart.html", "architecture — _bmad-output/initiative-checkout/tickets/epic-checkout/arch-epic-checkout/arch-epic-checkout.md (AD-8)", "architecture — _bmad-output/initiative-checkout/tickets/epic-checkout/arch-epic-checkout/contract.yaml"]
 # notes = ["..."] # user's words only; pull copies to Notes
 refine = true # default: guards readiness until the Refined Story is approved at epic inception (or at pickup if left thin); omit only when building from a bare entry
+# loom = "ready" # Loom (ignored by BMad's tools): optional, "ready" or "paused"; absent = draft
 # plan_checkpoint = true # a person reviews the ticket or plan first
 # done_checkpoint = true # pause after it until a person says continue
 

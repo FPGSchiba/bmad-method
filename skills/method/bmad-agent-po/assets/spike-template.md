@@ -10,6 +10,11 @@ assignee: ""   # a tracker's assignee, written by `tickets.py mirror`; otherwise
 refined: false   # true once the user approves its full criteria; a pulled spike has this line only when its entry says `refine = true`
 hitl: true
 risk: [low|medium|high]
+# Loom (ignored by BMad's tools). Uncomment a line to use it:
+# key: ED-12   # Loom: project-unique key (letters, dash, number) on every epic and story
+# loom: ready   # Loom: ready | paused (absent = draft)
+# needs: [EN-4]   # Loom: prerequisites in other components, by key
+# origin: sliced   # Loom: only on stories the Loom slicer wrote
 ---
 
 <!-- The refined shape. Leave a done or dropped ticket as written. Fill each slot concretely: named people, file paths, numbers. -->

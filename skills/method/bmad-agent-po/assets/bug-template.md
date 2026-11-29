@@ -11,6 +11,11 @@ refined: false   # true once the user approves its criteria
 hitl: false
 risk: [low|medium|high]
 severity: [P0|P1|P2|P3]   # P0 outage, data loss, security exposure; P1 core function broken, no workaround; P2 impaired, workaround exists; P3 cosmetic
+# Loom (ignored by BMad's tools). Uncomment a line to use it:
+# key: ED-12   # Loom: project-unique key (letters, dash, number) on every epic and story
+# loom: ready   # Loom: ready | paused (absent = draft)
+# needs: [EN-4]   # Loom: prerequisites in other components, by key
+# origin: sliced   # Loom: only on stories the Loom slicer wrote
 ---
 
 <!-- Refined shape. Leave a done or dropped ticket as written. -->
