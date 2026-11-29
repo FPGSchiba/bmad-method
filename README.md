@@ -1,3 +1,94 @@
+# Loom kit (fork of BMad Method)
+
+This fork of [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) (upstream tag `v7.0.0`) is the **Loom workflow kit**. Claude Code loads it as the plugin `loom-kit` (skills are named `loom-kit:<skill>`). It combines BMad's planning skills (core tools, method, toolsmith, with the implementation skills removed) with a byte copy of the [superpowers](https://github.com/obra/superpowers) delivery skills in `vendor/superpowers/`, pinned to one version so Loom's agents always run the same workflow.
+
+## How Loom uses the kit
+
+Loom starts its Claude Code agents with `--plugin-dir /kit`. Each agent has one role, set in the environment variable `LOOM_ROLE`: `slicer`, `refiner` or `implementer`. The task text for the agent is in `LOOM_BRIEF`. The `loom kit` commands inspect the pinned kit and check its version. The hooks in `hooks/hooks.json` call `loom kit hook <event>` through the shim `hooks/run-hook.cmd`. The role overlays in `overlay/` (`common.md` plus one file per role) are added to the agent's context by the session-start hook. Building runs in Loom, not in a BMad skill: the planning skills end with a ticket that Loom picks up.
+
+## Install for planning
+
+To use the planning skills yourself in Claude Code:
+
+```text
+/plugin marketplace add FPGSchiba/bmad-method
+/plugin install loom-kit@loom-kit
+```
+
+The kit carries its own copy of superpowers, so disable either the user-level superpowers plugin or this kit's copy; both would load otherwise. This is the only supported install. The `npx` commands in upstream's text below point at bmad-code-org and do not install this kit.
+
+## Pull upstream, re-copy superpowers
+
+Neither happens by accident. Each is a story of its own, with its own PR and review.
+
+- **Upstream BMad:** merge the new upstream tag on a new branch, resolve conflicts against the change list below, update `kit.toml` (`[upstream] bmad`), and run the quality gate.
+- **Superpowers:** `scripts/superpowers.sh sync` re-copies `vendor/superpowers/` from the version pinned in `kit.toml` (`[vendor]`); `scripts/superpowers.sh check` fails if the copy differs from that version. Never edit `vendor/superpowers/**` by hand.
+
+## Cut a version
+
+The version is written in one place: `version` in `.claude-plugin/plugin.json`. Bump it (semver) in a PR, wait for Jann to merge it, then create the annotated tag `kit-v<version>` on the merge commit. Loom refuses a tag that disagrees with the manifest. Never push a tag before the merge.
+
+## Changes from upstream
+
+Relative to upstream `v7.0.0`. Each line is a changed path or glob, with why.
+
+- `README.md`: new top section about the kit and its change list; upstream install commands replaced by a note that the kit installs as the plugin.
+- `.claude-plugin/**`: the plugin manifest (`loom-kit`, version, skill paths) and the marketplace entry.
+- `.gitattributes`: keeps vendored superpowers byte-exact (no line-ending conversion).
+- `kit.toml`: pins the upstream BMad tag and the superpowers version.
+- `scripts/superpowers.sh`: `sync` and `check` for the superpowers copy.
+- `vendor/superpowers/**`: byte copy of superpowers v7.0.2, the delivery skills.
+- `hooks/**`: hook definitions and the shim that calls `loom kit hook <event>`.
+- `overlay/**`: the role overlays (`common`, `slicer`, `refiner`, `implementer`) added to each agent's context.
+- `docs/**`: deleted; it documented upstream BMad including the removed skills (Jann's decision); this README is the kit's documentation.
+- `docs-site/**`: deleted with `docs/`; it built the website for those docs (Jann's decision).
+- `.github/workflows/kit.yaml`: new CI job that runs the kit's checks.
+- `.github/workflows/quality.yaml`: the docs-site job removed with `docs-site/`.
+- `.github/workflows/docs.yaml`: deleted; it published the removed docs.
+- `.github/workflows/coderabbit-review.yaml`: deleted; upstream's review bot, not used by the fork.
+- `.github/workflows/discord.yaml`: deleted; upstream community notifications.
+- `.github/workflows/retarget-pr.yaml`: deleted; upstream's branch-retarget automation.
+- `.github/ISSUE_TEMPLATE/bug-report.yaml`: placeholder no longer names a removed skill.
+- `.pre-commit-config.yaml`: excludes `vendor/superpowers/` (a byte copy checked by `scripts/superpowers.sh`) instead of `docs-site/` (Jann's decision).
+- `.gitignore`: docs-site build directories removed.
+- `.yamllint.yaml`: docs-site no longer ignored, it is gone.
+- `pyproject.toml`: docs-site excludes removed from the formatter config.
+- `tools/quality.py`: the docs-site steps removed.
+- `CONTRIBUTING.md`: the local quality command no longer builds the docs site.
+- `AGENTS.md`: the reference to `docs/_STYLE_GUIDE.md` removed and the tree description updated.
+- `skills/method/bmad-agent-dev/**`: removed skill (Amelia, the developer); building runs in Loom.
+- `skills/method/bmad-build/**`: removed skill; building runs in Loom.
+- `skills/method/bmad-build-auto/**`: removed skill; building runs in Loom.
+- `skills/method/bmad-code-review/**`: removed skill; reviews run in Loom.
+- `skills/method/bmad-qa-generate-e2e-tests/**`: removed skill; building runs in Loom.
+- `skills/method/bmad-walkthrough/**`: removed skill; building runs in Loom.
+- `skills/**/bmod.toml`: every bundled module and skill source is now `plugin:loom-kit` (the kit never updates from bmad-code-org); the method module drops the removed skills and its post-install message points at Loom.
+- `skills/core-tools/bmad/assets/modules.toml`: catalog sources are `plugin:loom-kit`, including the partner entries (tea, bmad-loop).
+- `skills/core-tools/bmad/scripts/validate_manifests.py`: `bmad-agent-dev` dropped from the forbidden-name pattern.
+- `skills/method/bmod-method/retired.toml`: the six removed skills listed as `removed`; three `renamed` entries that pointed at them made `removed`.
+- `skills/method/bmod-method/roster.toml`: Amelia removed from the roster and the group scene.
+- `skills/method/bmod-method/migration-1.toml`: wording no longer names a removed skill.
+- `skills/method/bmod-method/help/**`: help topics pointing at removed skills rewritten with the Loom pointer ("building runs in Loom"); `routing.toml` recommends Loom.
+- `skills/method/bmod-method/doc-templates/**`: wording no longer names removed skills.
+- `skills/method/bmad-agent-*/**`: agent redirects, help and tickets point at Loom for building; the PO templates carry Loom's keys (`loom: ready`).
+- `skills/method/bmad-retrospective/**`: plan writer is Loom, not a removed skill.
+- `skills/core-tools/bmad-customize/SKILL.md`: example no longer names a removed skill.
+- `skills/core-tools/bmad-forge-idea/SKILL.md`: wording no longer names a removed skill.
+- `skills/core-tools/bmad-party-mode/scripts/party_memory.py`: example no longer names Amelia.
+- `skills/toolsmith/bmod-toolsmith/help/**`: routing and shapes help no longer name removed skills.
+- `tools/validate_skills.py`: CATALOG-01 accepts `plugin:` sources; its stale-entry check is inert for `plugin:` entries.
+- `tools/validate_file_refs.py`: install-only paths of the removed skills dropped.
+- `tools/dogfood.py`: removed skills dropped from the default list.
+- `tools/ticket-tree-rules.md`: Loom is the plan writer and status writer; removed skills no longer listed.
+- `tools/tests/**`: tests follow the removed skills (fixture names, install-only paths); no check weakened.
+- `tests/**`: render-engine tests that checked only removed skills' templates deleted, the rest re-pointed to fixtures or kept skills; the catalog test asserts `plugin:loom-kit`; fixture renames.
+- `evals/core-tools/bmad/**`: cases and suites no longer expect removed skills (they expect the Loom pointer).
+- `evals/method/bmad-agent-dev/**`: eval data of the removed skill deleted.
+- `evals/method/bmad-agent-ux-designer/cases.json`: rubric wording.
+- `evals/suites/full-install/trigger-matrix.json`: build, test and walkthrough queries expect nothing; entries for removed skills dropped.
+
+---
+
 ![BMad Method v7 — One Chief of Staff. Specialist Agents. An Open Ecosystem of Modules.](docs/images/banner-bmad-method-v7.jpg)
 
 

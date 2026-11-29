@@ -16,7 +16,7 @@ session context and in the brief (`$LOOM_BRIEF`). Do not reopen design decisions
    every check before you claim it passed (`loom-kit:verification-before-completion`).
 5. Finish with finishing-a-development-branch's option to push and create a pull request; do not enable auto-merge.
    Do not present the skill's option menu and do not ask which option; take the push-and-create-PR
-   option directly. Loom's App enables auto-merge. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
+   option directly. Loom decides whether to enable auto-merge. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
    Commits PR title.
 
 The stop hook checks that the work tree is clean, the branch is pushed, and an open pull request
