@@ -9,8 +9,6 @@
 .vscode/
 Thumbs.db
 __pycache__/
-docs-site/.astro/
-docs-site/dist/
 /dogfood.toml
 
 # AI assistant tools and BMad installs: per-machine, never committed

@@ -1,6 +1,6 @@
 # BMAD-METHOD
 
-Open source framework for structured, agent-assisted software delivery. Skills live in `skills/`, with their script tests in `tests/` and their evals in `evals/`, each in a folder mirroring the skill's path under `skills/`. Python tooling is in `tools/`, the Astro docs site in `docs-site/`, and documentation in `docs/`.
+Open source framework for structured, agent-assisted software delivery. Skills live in `skills/`, with their script tests in `tests/` and their evals in `evals/`, each in a folder mirroring the skill's path under `skills/`. Python tooling is in `tools/`.
 
 ## Policy
 
@@ -13,7 +13,6 @@ Open source framework for structured, agent-assisted software delivery. Skills l
 ## Where things are
 
 - Rules shared by every skill that reads or writes the ticket tree: `tools/ticket-tree-rules.md`.
-- Documentation conventions: `docs/_STYLE_GUIDE.md`.
 
 ## Running and verifying
 
