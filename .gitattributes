@@ -1,3 +1,6 @@
 vendor/superpowers/** -text
 scripts/*.sh text eol=lf
 kit.toml text eol=lf
+
+# The hook shim is a polyglot parsed by both cmd and bash: keep LF.
+hooks/run-hook.cmd text eol=lf
