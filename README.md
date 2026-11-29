@@ -127,17 +127,7 @@ You need an AI coding tool that supports skills (such as Claude Code, Codex, or 
 
 Run in your project to install **Core Tools** and **BMad Method**:
 
-```bash
-# Interactive installer: pick modules and coding tools once (always includes core-tools)
-npx bmad-method
-
-# Or headless for scripts and CI
-npx bmad-method install -m method -t claude-code -y
-
-# Or install directly with the Skills CLI
-npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*'
-```
+This kit installs as the Claude Code plugin `loom-kit` (see the section at the top of this README). Upstream's `npx` install commands (`bmad-code-org/...`) do not install this kit and are removed here.
 
 `npx bmad-method` wraps the Skills CLI (`install`, `update`, `status`), lets you pick modules and coding tools once, and guards legacy v6 projects before upgrading. If you install directly with `npx skills add`, each command installs one module whole and asks which coding tools to install to. **Core Tools** holds the `bmad` agent for setup and help plus shared tools, so every install needs it. **BMad Method** adds the software delivery agents and build workflows.
 
@@ -154,16 +144,7 @@ Extend BMad with any official modules from the BMad ecosystem. Every skills modu
 | **[BMad Loop](https://github.com/bmad-code-org/bmad-loop)** | Deterministic loop orchestrator and TUI that drives unattended epic builds, reviews, verification, and commits |
 | **[Game Dev Studio (GDS)](https://game-dev-studio-docs.bmad-method.org/)** | Game design documents, narrative design, and game-aware planning for Unity, Unreal, Godot, Roblox, and custom engines *(currently v6.12 — see its docs)* |
 
-```bash
-# Install any optional skills modules you want alongside Core Tools
-npx skills add bmad-code-org/BMAD-METHOD/skills/toolsmith --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/founder --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/creative --skill '*'
-npx skills add bmad-code-org/bmad-method-test-architecture-enterprise --skill '*'
-
-# BMad Loop is a CLI/TUI orchestrator installed via uv (requires BMad Method)
-uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
-```
+This kit installs as the Claude Code plugin `loom-kit` (see the section at the top of this README). Upstream's `npx` install commands (`bmad-code-org/...`) do not install this kit and are removed here.
 
 > **Organizational and community modules:** [Toolsmith](https://docs.bmad-method.org/toolsmith/toolsmith/) powers the growing organizational and community modules ecosystem — teams and community builders can author, evaluate, package, and share their own BMad modules from any Git repository using the exact same layout and `npx skills add` workflow.
 
@@ -171,15 +152,7 @@ uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop
 
 The commands above install from `main` (the latest tagged release). If you want the latest fixes, improvements, and newly added modules as they land between releases, append `#dev` to the module path to install from the `dev` branch instead:
 
-```bash
-npx skills add bmad-code-org/BMAD-METHOD/skills/core-tools#dev --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/method#dev --skill '*'
-
-# Optional modules on #dev
-npx skills add bmad-code-org/BMAD-METHOD/skills/toolsmith#dev --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/founder#dev --skill '*'
-npx skills add bmad-code-org/BMAD-METHOD/skills/creative#dev --skill '*'
-```
+This kit installs as the Claude Code plugin `loom-kit` (see the section at the top of this README). Upstream's `npx` install commands (`bmad-code-org/...`) do not install this kit and are removed here.
 
 To pick single skills instead of whole modules, run `npx skills add bmad-code-org/BMAD-METHOD` (or `bmad-code-org/BMAD-METHOD#dev`) and include `bmad` plus the record of each module you take skills from, such as `bmod-core-tools` and `bmod-method`.
 
