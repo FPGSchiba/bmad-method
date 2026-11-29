@@ -15,7 +15,7 @@ Coding assistants are effective at implementation, but they often turn unstated 
 
 - **One front door, unlimited power** — The **BMad Agent (`bmad`)** is your Chief of Staff: ask it anything, let it coordinate setup, updates, and what to run next, and watch its reach expand automatically as you add or customize modules.
 - **Zero skill bloat, adaptive coaching** — Powered by the **BMad Facilitation Engine**, each specialist agent brings deep domain capabilities it recommends organically — offering adaptive coaching across thinking, design, visuals, and deliverables instead of forcing one-size-fits-all forms or flooding your context window with dozens of confusing skills.
-- **Not heavy ceremony, and not a loose bag of prompts** — Small changes go straight to `bmad-build` in one step; larger initiatives scale into shared specs, UX, architecture, and tickets when the work needs them.
+- **Not heavy ceremony, and not a loose bag of prompts** — Small changes become one story ticket; larger initiatives scale into shared specs, UX, architecture, and tickets when the work needs them.
 - **Built for solo builders and real teams** — Works for one person on a weekend prototype and scales to teams sharing product decisions, architecture, and ticket context across sessions — on greenfield projects or existing codebases.
 - **Customizable without forking** — Override agent behavior, standing rules, workflows, and facilitation templates per project or per person in `_bmad/custom/` (`bmad-customize`), and keep those customizations cleanly across updates instead of being stuck with fixed prompts.
 - **No lock-in — plays well with any skill** — Built on the open Agent Skills format, so BMad works right alongside any other skills you like (such as `grill-me`). The `bmad` agent coaches them together, and **Toolsmith** can even optimize, evaluate, or make third-party skills customizable for you.
@@ -24,7 +24,7 @@ Coding assistants are effective at implementation, but they often turn unstated 
 
 [See how much planning a change needs →](https://docs.bmad-method.org/start/how-bmad-works/)
 
-![BMad v7 overview: the BMad Agent coordinates everything as your Chief of Staff across both the Fast Lane (small changes straight to Amelia for Build and Verify) and Full Depth (Mary to clarify, John, Sally, and Winston to plan and design, Sofia to slice, and Amelia to build and verify), expanding with optional and custom modules](docs/images/bmad-v7-overview.jpg)
+![BMad v7 overview: the BMad Agent coordinates everything as your Chief of Staff across both the Fast Lane (small changes straight to a story) and Full Depth (Mary to clarify, John, Sally, and Winston to plan and design, and Sofia to slice), expanding with optional and custom modules](docs/images/bmad-v7-overview.jpg)
 
 _Start anywhere. Use BMad end to end, or carry its briefs, specifications, and architecture into your existing delivery workflow._
 
@@ -97,7 +97,7 @@ To pick single skills instead of whole modules, run `npx skills add bmad-code-or
 
 ### Run Setup and Keep Updated
 
-Open your coding tool in the project and ask the `bmad` agent to run `bmad setup`. From there, invoke `bmad-build` with what you want to change, or ask `bmad` anytime for help, what to run next, or which optional modules fit your work.
+Open your coding tool in the project and ask the `bmad` agent to run `bmad setup`. From there, ask Sofia to write the story for what you want to change (building runs in Loom), or ask `bmad` anytime for help, what to run next, or which optional modules fit your work.
 
 Ask for `bmad status` (or run `npx bmad-method status`) to check installed modules and versions. To update, run `bmad setup` in chat or `npx bmad-method update` in your terminal (keeping updates scoped to the coding tools already holding BMad, then run `bmad setup` to refresh the project; for `#dev` installs, run `npx skills update` first, then `bmad setup`).
 

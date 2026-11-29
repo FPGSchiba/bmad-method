@@ -46,7 +46,7 @@ BUNDLED_DIGEST_LIMIT = 17500
 CORE_TOOLS_FORBIDDEN_RE = re.compile(
     r"\b(?:"
     r"bmad-agent-pm|bmad-agent-analyst|bmad-agent-architect|bmad-agent-ux-designer|"
-    r"bmad-agent-po|bmad-agent-dev|bmad-founder-agent-advisor|bmad-creative-agent-director|"
+    r"bmad-agent-po|bmad-founder-agent-advisor|bmad-creative-agent-director|"
     r"decision-record|security-review|pitch-deck"
     r")\b|`(?:postmortem|proposal)`"
 )

@@ -61,8 +61,11 @@ skills = ["bmad"]
         self.assertIn("method", avail)
         self.assertIn("founder", avail)
         self.assertIn("tea", avail)
+        # The kit's catalog is plugin-managed, so no `npx skills add` command is offered.
+        self.assertEqual(avail["founder"]["source"], "plugin:loom-kit")
+        self.assertIsNone(avail["founder"]["install"])
         self.assertEqual(
-            avail["founder"]["install"],
+            modules.module_install_command("github:bmad-code-org/BMAD-METHOD/skills/founder"),
             "npx skills add bmad-code-org/BMAD-METHOD/skills/founder --skill '*'",
         )
         self.assertEqual(avail["founder"]["record_folder"], "bmad-founder-agent-advisor")
@@ -72,8 +75,9 @@ skills = ["bmad"]
         project_g, _proj_g, global_skills, bmad_skill_g = self._base_project(global_core=True)
         report_g = modules.catalog_report(project_g, bmad_skill_g, roots=(global_skills,))
         avail_g = {m["code"]: m for m in report_g["available"]}
+        self.assertIsNone(avail_g["method"]["install"])
         self.assertEqual(
-            avail_g["method"]["install"],
+            modules.module_install_command("github:bmad-code-org/BMAD-METHOD/skills/method", global_install=True),
             "npx skills add bmad-code-org/BMAD-METHOD/skills/method --skill '*' -g",
         )
         self.assertEqual(report_g["scopes"]["default_scope"], "global")

@@ -7,7 +7,7 @@
 Memories are only ever added at the end; nothing is edited or removed. To correct one, add an entry
 that supersedes it. To forget a party, delete its folder.
 
-    - (dynamic) Winston and Amelia clashed over the rewrite and have not made up
+    - (dynamic) Winston and Sally clashed over the rewrite and have not made up
     - (callback by analyst) Mary calls the user's cat the real product owner
     - (outcome) the room agreed to ship the export before the dashboard
 

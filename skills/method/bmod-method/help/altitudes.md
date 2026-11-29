@@ -15,7 +15,7 @@ Every altitude above Story manages only the seams between its direct children. A
 
 | Altitude | Horizon | Product Spec | UX Spec | Architecture Spec |
 |---|---|---|---|---|
-| **3. Story** (verification unit) | Epic inception or pickup | End-to-end behavior citing `E0X-FR-xx`, Given/When/Then functional + measurement ACs | Specific `EXPERIENCE.md#<section>` and mockup files per UI story | Ephemeral `story-<slug>-plan.md` (`bmad-build`): files, tasks, tests, `context:` |
+| **3. Story** (verification unit) | Epic inception or pickup | End-to-end behavior citing `E0X-FR-xx`, Given/When/Then functional + measurement ACs | Specific `EXPERIENCE.md#<section>` and mockup files per UI story | Ephemeral `story-<slug>-plan.md` (written by Loom): files, tasks, tests, `context:` |
 | **2. Epic** (inception) | Just in time | `E0X-FR-xx`, deep journeys, rules, target OKR band, Chunky Story Map (`prd-epic`) | Epic UX (`ux-epic`): inherits `DESIGN.md`; flows, states, microcopy, mockups (or `ux-quick`) | Epic tech design (`arch-epic`): migrations, payloads, state flows vs live code (+ `contract.yaml`) |
 | **1. Initiative** (thin spine) | Upfront | Problem, non-goals, tiered `OKR-N`, `INV-N`, shared nouns, `E01`.. stubs, zero FRs (`prd`) | System UX (`ux-system`): `DESIGN.md` tokens, `EXPERIENCE.md` IA, accessibility | System spine (`arch-spine`): stack, seams, auth/tenancy, telemetry, Contract Index |
 | **0. Program** (optional multi-initiative) | Across initiatives | Outcome, tiered `OKR-N`, shared guardrails, `INIT-01`.. map (`narrative`/`charter` if loose; `prd-program` if coupled) | Optional shared brand/system standards (`ux-system`) | Skip if initiatives are independent; add `arch-enterprise` if cross-domain seams exist |
@@ -32,7 +32,7 @@ Sorting requirements by blast radius replaces "what vs. how": keep cross-child s
 | **UX contract** | `DESIGN.md` visual tokens, navigation, shared primitives, accessibility floor | Per-screen flows, field microcopy, HTML mockups (`ux-epic`) |
 | **Architecture** | Service boundaries, entity ownership, auth/tenancy/audit, Contract Index | Table columns, exact API payloads, component state trees (`arch-epic`) |
 
-Facilitation adapts via one Spine Preamble: child runs inherit the parent and ask only for deltas, standalone epics run an automatic Mini-Spine header, and standalone `bmad-build` runs a quick repo scan + 60-second micro-preamble with a one-line success signal.
+Facilitation adapts via one Spine Preamble: child runs inherit the parent and ask only for deltas, standalone epics run an automatic Mini-Spine header.
 
 ## Upward promotion & ripples
 
@@ -43,7 +43,7 @@ Facilitation adapts via one Spine Preamble: child runs inherit the parent and as
 ## Artifacts & tiered OKRs
 
 - **Specs** (`program-*.md`, `initiative-*.md`, `epic-*.md` Minimal Altitude SOT + companions) hold agreed decisions and provenance.
-- **Tickets** (`tickets.toml`) hold 1–2 outcome sentences + `verify`, `covers`, and UX/arch references; **Refined Stories** (`story-*.md`) hold `E0X-FR-xx` Given/When/Then contracts; **Build Plans** (`story-*-plan.md`) hold Amelia's local tasks and status.
+- **Tickets** (`tickets.toml`) hold 1–2 outcome sentences + `verify`, `covers`, and UX/arch references; **Refined Stories** (`story-*.md`) hold `E0X-FR-xx` Given/When/Then contracts; **Build Plans** (`story-*-plan.md`) hold the build's local tasks and status.
 - **Binary invariants (`INV-N` / `BR-N` / `RULE-N`):** Pass/fail non-negotiables (isolation, RBAC, audit).
 - **Tiered OKRs (`OKR-N`):** `Passable` (ship floor/rollback line), `Good` (target), `Excellent` (long-horizon moat). Every key result must name production measurement mapped by Sofia to an owning epic; Winston verifies `AD-n` decisions against those bounds.
 - **Mary's upstream role:** Mary (`bmad-agent-analyst`) owns pre-commitment discovery (`brief`, `prfaq`, `opportunity`, `business-case`, `narrative`, `brd`, plus shared `charter`/`experiment`), feeding John or Sofia's SOT directly.

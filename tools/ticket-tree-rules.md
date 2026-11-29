@@ -1,6 +1,6 @@
 # Rules for skills that use the ticket tree
 
-Every skill that takes work from the tree, builds it, reviews it, or looks back on it follows these rules: `bmad-agent-po`, `bmad-agent-dev`, `bmad-build`, `bmad-build-auto`, `bmad-code-review`, `bmad-retrospective`, and `bmad migrate`.
+Every skill that takes work from the tree or looks back on it, and Loom, which builds it, follows these rules: `bmad-agent-po`, `bmad-retrospective`, and `bmad migrate`.
 
 This page is for people and agents who change those skills. No skill loads it: each one states the rules it acts on in its own files. When a rule changes here, change it in every skill that states it.
 
@@ -31,7 +31,7 @@ Work starts at the lowest level that holds it and moves up when it proves bigger
 
 ## The plan file
 
-- One plan per leaf, written by `bmad-build` or `bmad-build-auto`. It sits in the leaf's folder (its epic's `tickets/` folder, the initiative's `tickets/` folder when the initiative has no epics, or `backlog/`) and is named `<type>-<slug>-plan.md`, where `<type>-<slug>` is the name the leaf's file would have. `find` returns this path.
+- One plan per leaf, written by Loom. It sits in the leaf's folder (its epic's `tickets/` folder, the initiative's `tickets/` folder when the initiative has no epics, or `backlog/`) and is named `<type>-<slug>-plan.md`, where `<type>-<slug>` is the name the leaf's file would have. `find` returns this path.
 - Its frontmatter carries `ticket: <entry id>`. That field joins the plan to its entry, so a title change that renames the plan never breaks the link. A backlog leaf has a file and no entry, so its plan carries `ticket: <file stem>` instead. Its `type` is the build's (`feature`, `bugfix`, `refactor`, `chore`), never a ticket type.
 - It stays local on every store. A tracker never receives it.
 - On a tracker store, publishing writes the leaf's file, because that file is the body the tracker receives. `tracker_id`, `remote`, and `tracker_status` stay in that file, written by `tickets.py mirror`. The plan is still a separate file beside it.
@@ -44,13 +44,13 @@ Work starts at the lowest level that holds it and moves up when it proves bigger
 
 | Status | Written by |
 |---|---|
-| `draft`, `ready-for-dev`, `in-progress`, `in-review`, `built` | `bmad-build`, `bmad-build-auto` as they work |
-| `blocked` | `bmad-build-auto` when it halts, with the reason in the plan |
+| `draft`, `ready-for-dev`, `in-progress`, `in-review`, `built` | Loom as it works |
+| `blocked` | Loom when it halts, with the reason in the plan |
 | `done` | the user, or an orchestrator, through `tickets.py mark` |
 | `dropped` | `bmad-agent-po`, when the user says so |
 
 - An open ticket follows its type's template. A done or dropped ticket and its plan are the record: no skill reshapes them to a newer template.
-- No skill moves a ticket past `built`: the build's last status, meaning the build finished and nobody has called it done. When the user tells a skill that a ticket is done, the skill runs `mark` for them. `bmad-code-review` never changes `status`.
+- No skill moves a ticket past `built`: the build's last status, meaning the build finished and nobody has called it done. When the user tells a skill that a ticket is done, the skill runs `mark` for them.
 
 ### Container status metadata
 
@@ -71,5 +71,4 @@ Work starts at the lowest level that holds it and moves up when it proves bigger
 
 ## Where review and retrospective write
 
-- `bmad-code-review` appends a `## Code Review` section to the reviewed ticket's plan. Each run adds a dated block with that run's findings. Deferred findings go into the same block.
 - `bmad-retrospective` writes `epic-<slug>-retrospective.md` in the epic folder, beside the epic file and outside its `tickets/` folder, with `verdict` in its frontmatter. Outside the tree it writes only the decision records the user approves, each beside the code it governs or in the decisions folder when system-wide, and only in interactive runs. It does not edit the epic file. Closing the epic is still `bmad-agent-po`'s closure check, confirmed by the user.

@@ -103,14 +103,7 @@
   },
   {
     "query": "walk me through what changed in this PR",
-    "expect": null,
-    "also_ok": [
-      "bmad-walkthrough"
-    ]
-  },
-  {
-    "query": "use bmad-walkthrough on the last commit",
-    "expect": "bmad-walkthrough"
+    "expect": null
   },
   {
     "query": "write a PRD for the notifications feature",
@@ -201,7 +194,7 @@
   },
   {
     "query": "build story 1.2",
-    "expect": "bmad-build"
+    "expect": null
   },
   {
     "query": "slice this program charter into initiatives",
@@ -252,12 +245,8 @@
     "expect": "bmad-agent-ux-designer"
   },
   {
-    "query": "ask Amelia how much review this change needs",
-    "expect": "bmad-agent-dev"
-  },
-  {
     "query": "build the ready tickets in this epic unattended while I am away",
-    "expect": "bmad-agent-dev"
+    "expect": null
   },
   {
     "query": "what should I do next?",
@@ -293,15 +282,15 @@
   },
   {
     "query": "implement story 1.3",
-    "expect": "bmad-build"
+    "expect": null
   },
   {
     "query": "fix the bug where login redirects to a blank page",
-    "expect": "bmad-build"
+    "expect": null
   },
   {
     "query": "add end-to-end tests for the checkout flow",
-    "expect": "bmad-qa-generate-e2e-tests"
+    "expect": null
   },
   {
     "query": "what does this function do?",

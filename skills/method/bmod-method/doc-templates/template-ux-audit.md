@@ -5,7 +5,7 @@ label: "UX Audit"
 version: 1.0.0
 category: ux-audit
 description: "Audit existing UI, prototype, or frontend code: hierarchy, anti-slop craft, states, accessibility, and fix plan."
-not_for: "Designing a greenfield system from scratch (`ux-system`, `design-direction`); pure backend code readiness (`agent-readiness`); single-commit code review (`bmad-code-review`)."
+not_for: "Designing a greenfield system from scratch (`ux-system`, `design-direction`); pure backend code readiness (`agent-readiness`); single-commit code review (Loom)."
 agents: [bmad-agent-ux-designer]
 order: fixed
 facilitation_order: [audit-scope-and-baseline, usability-and-task-clarity, visual-hierarchy-and-craft, state-and-edge-coverage, accessibility-and-keyboard, responsive-and-consistency, remediation-backlog, executive-scorecard]
@@ -17,7 +17,7 @@ created: ""
 updated: ""
 ---
 
-<!-- purpose: Critique an existing shipped UI, frontend codebase, or visual prototype across usability, visual craft, edge states, accessibility, responsiveness, and design consistency — returning a scored assessment and bounded `bmad-build` cleanup slices. -->
+<!-- purpose: Critique an existing shipped UI, frontend codebase, or visual prototype across usability, visual craft, edge states, accessibility, responsiveness, and design consistency — returning a scored assessment and bounded Loom cleanup slices. -->
 
 <!-- stance: Ground every finding in verified UI code paths, rendered screenshots, or `DESIGN.md`/`EXPERIENCE.md` mismatches — never vague taste opinions. Lead with the highest-impact user friction and broken flows first. Coach non-UX users in plain language explaining *why* each issue confuses or blocks real users. -->
 
@@ -25,12 +25,12 @@ updated: ""
 
 <!-- inputs: Shipped frontend components/routes/styles, screenshots or recordings in `imports/`, support complaints/user feedback, and governing `DESIGN.md`/`EXPERIENCE.md` (if any). -->
 
-<!-- layout: Interactive Executive UX Audit Scorecard with clickable 6-dimension health ratings (`Strong`, `Adequate`, `Friction`, `Broken`), severity filters across findings, and copyable bounded `bmad-build` remediation cards. -->
+<!-- layout: Interactive Executive UX Audit Scorecard with clickable 6-dimension health ratings (`Strong`, `Adequate`, `Friction`, `Broken`), severity filters across findings, and copyable bounded Loom remediation cards. -->
 
 <!-- writing:
   - Score every dimension cleanly: `Strong`, `Adequate`, `Friction`, or `Broken` with concrete `file:line`, screen, or screenshot citations.
   - Flag "AI slop" / craft defects specifically (weak visual hierarchy, flat undifferentiated cards, competing focal accents, clipped text, generic defaults) alongside missing UX engineering (empty/loading/error/permission/keyboard/focus breaks).
-  - Format each remediation slice so Sofia (`bmad-agent-po`) or Amelia (`bmad-build`) can pick it up immediately (`Target surfaces/files`, `Fix`, `Verification check`).
+  - Format each remediation slice so Sofia (`bmad-agent-po`) can pick it up immediately (`Target surfaces/files`, `Fix`, `Verification check`).
 -->
 
 <!-- done when: All six dimensions are scored against real UI evidence; missing edge states and accessibility blockers are cited by surface/file; token or system drift is identified; and a sequenced remediation backlog gives clear first slices to fix. -->
@@ -64,4 +64,4 @@ updated: ""
 <!-- Score and evidence covering mobile/tablet/desktop layout breaks, overflow/truncation issues, and drift between components, copy voice, or `DESIGN.md` tokens. -->
 
 ## Remediation backlog
-<!-- Sequenced, bounded fix slices ordered by user impact (`Critical/High` first), each naming target screens/files, exact behavioral fix, and verification criteria ready for `bmad-build` or Sofia. -->
+<!-- Sequenced, bounded fix slices ordered by user impact (`Critical/High` first), each naming target screens/files, exact behavioral fix, and verification criteria ready for Loom or Sofia. -->

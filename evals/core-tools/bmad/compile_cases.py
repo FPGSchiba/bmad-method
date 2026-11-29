@@ -59,17 +59,11 @@ METHOD_SKILLS = [
     "skills/method/bmod-method",
     "skills/method/bmad-agent-analyst",
     "skills/method/bmad-agent-architect",
-    "skills/method/bmad-agent-dev",
     "skills/method/bmad-agent-pm",
     "skills/method/bmad-agent-po",
     "skills/method/bmad-agent-ux-designer",
-    "skills/method/bmad-build",
-    "skills/method/bmad-build-auto",
-    "skills/method/bmad-code-review",
     "skills/method/bmad-project-context",
-    "skills/method/bmad-qa-generate-e2e-tests",
     "skills/method/bmad-retrospective",
-    "skills/method/bmad-walkthrough",
 ]
 TOOLSMITH_SKILLS = [
     "skills/toolsmith/bmod-toolsmith",

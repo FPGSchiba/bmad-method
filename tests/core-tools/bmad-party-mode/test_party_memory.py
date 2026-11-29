@@ -22,7 +22,7 @@ updated: 2026-06-07T14:22
 ---
 
 
-- (dynamic) Winston and Amelia clashed over the rewrite
+- (dynamic) Winston and Remy clashed over the rewrite
 - (outcome) ship the export before the dashboard
 """
 

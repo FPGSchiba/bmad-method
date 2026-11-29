@@ -17,13 +17,13 @@ METHOD_RECORD = (
     'code = "method"\n'
     'version = "{version}"\n'
     f'update_source = "{SOURCE}"\n'
-    'skills = ["bmad-build", "bmad-fixture-a"]\n'
+    'skills = ["bmad-fixture-main", "bmad-fixture-a"]\n'
     'required_skills = ["bmad"]\n'
     f"{MESSAGES}"
     "\n"
     "[[bmod.knowledge]]\n"
     'path = "delivery-help.md"\n'
-    'skills = ["bmad-build"]\n'
+    'skills = ["bmad-fixture-main"]\n'
 )
 
 CORE_TOOLS_RECORD = (
@@ -39,9 +39,9 @@ SKILL = f'[skill]\nbmod = "{{bmod}}"\nsource = "{SOURCE}"\n'
 
 ROSTER = (
     "[[members]]\n"
-    'code = "bmad-build"\n'
-    'skill = "bmad-build"\n'
-    'name = "Amelia"\n'
+    'code = "bmad-fixture-main"\n'
+    'skill = "bmad-fixture-main"\n'
+    'name = "Remy"\n'
     "\n"
     "[[members]]\n"
     'code = "guest"\n'
@@ -49,10 +49,10 @@ ROSTER = (
     "\n"
     "[[groups]]\n"
     'id = "team"\n'
-    'members = ["bmad-build", "guest"]\n'
+    'members = ["bmad-fixture-main", "guest"]\n'
 )
 
-MEMBERS = {"bmod-method": ("bmad-build", "bmad-fixture-a"), "bmod-core-tools": ("bmad", "bmad-flow")}
+MEMBERS = {"bmod-method": ("bmad-fixture-main", "bmad-fixture-a"), "bmod-core-tools": ("bmad", "bmad-flow")}
 
 
 def load_module(name: str, path: Path):
@@ -217,8 +217,10 @@ class ModuleFolderTests(ValidatorCase):
         self.assertIn("skills/founder/bmod-extra: a module record folder must ship SKILL.md", self.problems())
 
     def test_two_skills_of_one_name_are_a_problem(self):
-        write(self.skills / "founder" / "bmad-build" / "SKILL.md", "# skill\n")
-        self.assertIn("skills/founder/bmad-build: skills/bmad-build ships a skill of the same name", self.problems())
+        write(self.skills / "founder" / "bmad-fixture-main" / "SKILL.md", "# skill\n")
+        self.assertIn(
+            "skills/founder/bmad-fixture-main: skills/bmad-fixture-main ships a skill of the same name", self.problems()
+        )
 
 
 class FileRuleTests(ValidatorCase):
@@ -326,7 +328,8 @@ class RetiredRuleTests(ValidatorCase):
 
     def test_retired_names_that_no_longer_ship_are_valid(self):
         self.retire(
-            "bmod-method", 'renamed = [{ from = "bmad-old-build", to = "bmad-build" }]\nremoved = ["bmad-gone"]\n'
+            "bmod-method",
+            'renamed = [{ from = "bmad-old-build", to = "bmad-fixture-main" }]\nremoved = ["bmad-gone"]\n',
         )
         self.assertEqual(self.problems(), "")
 
@@ -346,9 +349,9 @@ class RetiredRuleTests(ValidatorCase):
     def test_two_renames_to_one_skill_are_a_problem(self):
         self.retire(
             "bmod-method",
-            'renamed = [{ from = "bmad-a", to = "bmad-build" }, { from = "bmad-b", to = "bmad-build" }]\n',
+            'renamed = [{ from = "bmad-a", to = "bmad-fixture-main" }, { from = "bmad-b", to = "bmad-fixture-main" }]\n',
         )
-        self.assertIn("renames more than one skill to 'bmad-build'", self.problems())
+        self.assertIn("renames more than one skill to 'bmad-fixture-main'", self.problems())
 
     def test_a_retired_file_the_runtime_rejects_is_a_problem(self):
         self.retire("bmod-method", 'removed = ["bmad-gone", "bmad-gone"]\n')
@@ -384,8 +387,8 @@ class MembershipRuleTests(ValidatorCase):
         )
 
     def test_skill_naming_a_folder_that_is_not_a_record(self):
-        write(self.skills / "bmad-fixture-a" / "bmod.toml", SKILL.format(bmod="bmad-build"))
-        self.assertIn("[skill] bmod names 'bmad-build', which is not a module record", self.problems())
+        write(self.skills / "bmad-fixture-a" / "bmod.toml", SKILL.format(bmod="bmad-fixture-main"))
+        self.assertIn("[skill] bmod names 'bmad-fixture-main', which is not a module record", self.problems())
 
     def test_skill_its_record_does_not_list(self):
         write(self.skills / "bmad-extra" / "bmod.toml", SKILL.format(bmod="bmod-method"))
@@ -396,7 +399,9 @@ class MembershipRuleTests(ValidatorCase):
         )
 
     def test_listed_skill_the_repo_does_not_ship(self):
-        self.method_record('["bmad-build", "bmad-fixture-a"]', '["bmad-build", "bmad-fixture-a", "bmad-typo"]')
+        self.method_record(
+            '["bmad-fixture-main", "bmad-fixture-a"]', '["bmad-fixture-main", "bmad-fixture-a", "bmad-typo"]'
+        )
         self.assertIn(
             "skills/bmod-method/bmod.toml: lists the skill 'bmad-typo', which this repository does not ship",
             self.problems(),
@@ -411,7 +416,9 @@ class MembershipRuleTests(ValidatorCase):
         )
 
     def test_listed_folder_that_is_a_record(self):
-        self.method_record('["bmad-build", "bmad-fixture-a"]', '["bmad-build", "bmad-fixture-a", "bmod-core-tools"]')
+        self.method_record(
+            '["bmad-fixture-main", "bmad-fixture-a"]', '["bmad-fixture-main", "bmad-fixture-a", "bmod-core-tools"]'
+        )
         self.assertIn("lists 'bmod-core-tools', which is a module record", self.problems())
 
     def test_member_source_differs_from_its_record(self):
@@ -436,18 +443,18 @@ class RequirementRuleTests(ValidatorCase):
         write(path, path.read_text(encoding="utf-8") + line)
 
     def test_plain_names_in_this_repo_are_accepted_in_both_tables(self):
-        self.add("bmad-build", 'required_skills = ["bmad"]\nrecommended_skills = ["bmad-fixture-a"]\n')
+        self.add("bmad-fixture-main", 'required_skills = ["bmad"]\nrecommended_skills = ["bmad-fixture-a"]\n')
         self.assertEqual(self.problems(), "")
 
     def test_required_plain_name_the_repo_lacks(self):
-        self.add("bmad-build", 'required_skills = ["bmad-typo"]\n')
+        self.add("bmad-fixture-main", 'required_skills = ["bmad-typo"]\n')
         self.assertIn(
-            "skills/bmad-build/bmod.toml: skill.required_skills entry 'bmad-typo' names no skill in this repository",
+            "skills/bmad-fixture-main/bmod.toml: skill.required_skills entry 'bmad-typo' names no skill in this repository",
             self.problems(),
         )
 
     def test_recommended_plain_name_the_repo_lacks(self):
-        self.add("bmad-build", 'recommended_skills = ["bmad-typo"]\n')
+        self.add("bmad-fixture-main", 'recommended_skills = ["bmad-typo"]\n')
         self.assertIn("skill.recommended_skills entry 'bmad-typo' names no skill", self.problems())
 
     def test_record_plain_name_the_repo_lacks(self):
@@ -458,22 +465,28 @@ class RequirementRuleTests(ValidatorCase):
 
     def test_table_entry_from_another_repo_is_accepted(self):
         self.add(
-            "bmad-build", 'required_skills = [{ skill = "elsewhere", version = "1.0.0", source = "github:o/r" }]\n'
+            "bmad-fixture-main",
+            'required_skills = [{ skill = "elsewhere", version = "1.0.0", source = "github:o/r" }]\n',
         )
         self.assertEqual(self.problems(), "")
 
     def test_table_entry_without_a_source(self):
-        self.add("bmad-build", 'required_skills = [{ skill = "bmad", version = "6.13.0" }]\n')
+        self.add("bmad-fixture-main", 'required_skills = [{ skill = "bmad", version = "6.13.0" }]\n')
         self.assertIn("'skill.required_skills[0].source' must be a string", self.problems())
 
     def test_version_with_build_metadata(self):
-        self.add("bmad-build", f'required_skills = [{{ skill = "bmad", version = "6.13.0+x", source = "{SOURCE}" }}]\n')
+        self.add(
+            "bmad-fixture-main",
+            f'required_skills = [{{ skill = "bmad", version = "6.13.0+x", source = "{SOURCE}" }}]\n',
+        )
         problems = self.problems()
         self.assertIn("entry 'bmad' version '6.13.0+x' carries build metadata", problems)
         self.assertIn("'6.13.0'", problems)
 
     def test_unorderable_version(self):
-        self.add("bmad-build", f'required_skills = [{{ skill = "bmad", version = "6.13", source = "{SOURCE}" }}]\n')
+        self.add(
+            "bmad-fixture-main", f'required_skills = [{{ skill = "bmad", version = "6.13", source = "{SOURCE}" }}]\n'
+        )
         self.assertIn("'skill.required_skills[0].version' must be an orderable version", self.problems())
 
 
@@ -539,7 +552,7 @@ class PathRuleTests(ValidatorCase):
         self.assertIn("unsafe value", self.problems())
 
     def test_knowledge_path_leaving_the_folder(self):
-        self.method_record('path = "delivery-help.md"', 'path = "../bmad-build/SKILL.md"')
+        self.method_record('path = "delivery-help.md"', 'path = "../bmad-fixture-main/SKILL.md"')
         self.assertIn("unsafe value", self.problems())
 
     def test_knowledge_directory(self):
@@ -554,7 +567,7 @@ class PathRuleTests(ValidatorCase):
         self.assertIn("knowledge names 'delivery-help.md', which is a symlink", self.problems())
 
     def test_knowledge_naming_a_skill_outside_the_module(self):
-        self.method_record('skills = ["bmad-build"]\n', 'skills = ["bmad-build", "bmad-flow"]\n')
+        self.method_record('skills = ["bmad-fixture-main"]\n', 'skills = ["bmad-fixture-main", "bmad-flow"]\n')
         self.assertIn(
             "knowledge 'delivery-help.md' names 'bmad-flow', which is not a skill of module 'method'",
             self.problems(),
@@ -581,17 +594,19 @@ class RosterContentTests(ValidatorCase):
         write(self.skills / "bmod-method" / "roster.toml", ROSTER.replace(old, new))
 
     def test_member_code_defined_twice(self):
-        self.roster('code = "guest"', 'code = "bmad-build"')
-        self.assertIn("skills/bmod-method/roster.toml: member code 'bmad-build' is defined twice", self.problems())
+        self.roster('code = "guest"', 'code = "bmad-fixture-main"')
+        self.assertIn(
+            "skills/bmod-method/roster.toml: member code 'bmad-fixture-main' is defined twice", self.problems()
+        )
 
     def test_group_naming_an_undefined_member(self):
-        self.roster('members = ["bmad-build", "guest"]', 'members = ["bmad-build", "nobody"]')
+        self.roster('members = ["bmad-fixture-main", "guest"]', 'members = ["bmad-fixture-main", "nobody"]')
         self.assertIn("group 'team' lists 'nobody', which no member defines", self.problems())
 
     def test_member_skill_the_repo_does_not_ship(self):
-        self.roster('skill = "bmad-build"', 'skill = "bmad-typo"')
+        self.roster('skill = "bmad-fixture-main"', 'skill = "bmad-typo"')
         self.assertIn(
-            "member 'bmad-build' names skill 'bmad-typo', which this repository does not ship", self.problems()
+            "member 'bmad-fixture-main' names skill 'bmad-typo', which this repository does not ship", self.problems()
         )
 
     def test_missing_bmod_script_is_reported(self):
@@ -606,10 +621,10 @@ class RosterContentTests(ValidatorCase):
         )
         write(self.skills / "bmod-method" / "scripts" / "shared.py", "print('record')\n")
         write(
-            self.skills / "bmad-build" / "bmod.toml",
+            self.skills / "bmad-fixture-main" / "bmod.toml",
             f'[skill]\nbmod = "bmod-method"\nsource = "{SOURCE}"\nscripts = ["scripts/shared.py"]\n',
         )
-        write(self.skills / "bmad-build" / "scripts" / "shared.py", "print('skill')\n")
+        write(self.skills / "bmad-fixture-main" / "scripts" / "shared.py", "print('skill')\n")
         self.assertIn("has two different scripts for 'shared.py'", self.problems())
 
 
@@ -626,10 +641,10 @@ class RoutingAndTopicContractTests(ValidatorCase):
         self._migrate_to_routing()
         write(
             self.skills / "bmod-method" / "help" / "altitudes.md",
-            '---\ntitle: "Altitudes"\nwhen: "When sizing work"\ntags: [altitudes]\nrelated: [bmad-build/guide]\n---\n# Altitudes\n',
+            '---\ntitle: "Altitudes"\nwhen: "When sizing work"\ntags: [altitudes]\nrelated: [bmad-fixture-main/guide]\n---\n# Altitudes\n',
         )
         write(
-            self.skills / "bmad-build" / "help" / "guide.md",
+            self.skills / "bmad-fixture-main" / "help" / "guide.md",
             '---\ntitle: "Build Guide"\nwhen: "When building"\ntags: [build]\nrelated: [method/altitudes]\n---\n# Guide\n',
         )
         self.assertEqual(self.problems(), "")
@@ -646,7 +661,7 @@ class RoutingAndTopicContractTests(ValidatorCase):
             '---\ntitle: "Altitudes"\nwhen: "When sizing"\ntags: [altitudes]\nrelated: [method/missing]\n---\n# Altitudes\n',
         )
         write(
-            self.skills / "bmad-build" / "bmod.toml",
+            self.skills / "bmad-fixture-main" / "bmod.toml",
             SKILL.format(bmod="bmod-method") + '\n[skill.help]\nphase = "bogus"\nafter = ["bmad-ghost"]\n',
         )
         problems = self.problems()

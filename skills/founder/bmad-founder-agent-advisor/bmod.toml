@@ -1,10 +1,10 @@
 [bmod]
 code = "founder"
 version = "7.0.0"
-update_source = "github:bmad-code-org/BMAD-METHOD/skills/founder"
+update_source = "plugin:loom-kit"
 required_skills = [
-  { skill = "bmad", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-facilitate", version = "7.0.0", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad", version = "7.0.0", source = "plugin:loom-kit" },
+  { skill = "bmad-facilitate", version = "7.0.0", source = "plugin:loom-kit" },
 ]
 pre_install_message = ""
 post_install_message = """Founder is installed.
@@ -22,10 +22,10 @@ default = "{project-root}/company"
 
 [skill]
 recommended_skills = [
-  { skill = "bmad-brainstorming", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-deep-recon", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-forge-idea", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-brainstorming", source = "plugin:loom-kit" },
+  { skill = "bmad-deep-recon", source = "plugin:loom-kit" },
+  { skill = "bmad-forge-idea", source = "plugin:loom-kit" },
+  { skill = "bmad-party-mode", source = "plugin:loom-kit" },
 ]
 
 [skill.help]

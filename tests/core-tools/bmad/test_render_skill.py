@@ -38,13 +38,8 @@ SHARED_SCRIPTS = (
     "resolve_customization.py",
     "setup_check.py",
 )
-SHIPPED_SKILLS = ("bmad-build-auto", "bmad-build", "bmad-code-review")
 RENDERED_SKILLS = (
-    *SHIPPED_SKILLS,
-    "bmad-agent-dev",
-    "bmad-walkthrough",
     "bmad-retrospective",
-    "bmad-qa-generate-e2e-tests",
     "bmad-agent-po",
 )
 COMPILE_TOKEN = re.compile(r"\{\{\s*(?:config|workflow|agent)\.|\{\{\s*(?:rendered\(|initiative_folder)|\{%")
@@ -238,7 +233,7 @@ class RenderSkillTests(unittest.TestCase):
         markdown = _markdown(snap)
         self.assertIsNone(COMPILE_TOKEN.search(markdown), markdown)
         self.assertNotIn("{skill-root}", markdown)
-        if skill_name not in ("bmad-retrospective", "bmad-qa-generate-e2e-tests"):
+        if skill_name not in ("bmad-retrospective",):
             artifacts = (project.resolve() / "_bmad-output").as_posix()
             self.assertIn(artifacts, markdown)
         return snap
@@ -784,18 +779,6 @@ class RenderSkillTests(unittest.TestCase):
         self.assertEqual(changed.read_bytes(), original.read_bytes())
         self.assertTrue(original.exists())
 
-    def test_shipped_skills_publish_root_bound_snapshots(self):
-        for name in SHIPPED_SKILLS:
-            with self.subTest(name):
-                ws = self._workspace()
-                skill = self._skill(ws, name)
-                workflow = rs.render(ws.project, skill, assignments=["workflow.review=thorough"])
-                snap = self._assert_rendered(workflow, ws.project, name)
-                self.assertIn("{plan_file}", _markdown(snap))
-                hunter = snap / "review-prompts" / "edge-case-hunter.md"
-                self.assertTrue(hunter.is_file())
-                self.assertIn(hunter.as_posix(), _markdown(snap))
-
     def test_rendered_skills_publish_snapshots_without_skill_root(self):
         for name in RENDERED_SKILLS:
             with self.subTest(name):
@@ -814,40 +797,6 @@ class RenderSkillTests(unittest.TestCase):
         workflow = rs.render(ws.project, skill)
         self._assert_rendered(workflow, ws.project, name)
         self.assertNotIn(".eval-results", json.dumps(json.loads((workflow.parent / "manifest.json").read_text())))
-
-    def test_build_skills_render_the_active_initiative_branch(self):
-        for name in ("bmad-build", "bmad-build-auto"):
-            with self.subTest(name):
-                ws = self._workspace()
-                (ws.bmad / "custom" / "config.user.toml").write_text(
-                    '[core]\nactive_initiative = "initiative-checkout"\n', encoding="utf-8"
-                )
-                skill = self._skill(ws, name)
-                snap = self._assert_rendered(rs.render(ws.project, skill), ws.project, name)
-                markdown = _markdown(snap)
-                folder = (ws.project.resolve() / "_bmad-output" / "initiative-checkout").as_posix()
-                self.assertIn(f"{folder}/plan-{{slug}}.md", markdown)
-                self.assertNotIn("No initiative is active", markdown)
-
-    def test_build_skills_render_each_pinned_route(self):
-        for name in ("bmad-build", "bmad-build-auto"):
-            for route in ("oneshot", "full"):
-                with self.subTest(name=name, route=route):
-                    ws = self._workspace()
-                    skill = self._skill(ws, name)
-                    workflow = rs.render(ws.project, skill, assignments=[f"workflow.route={route}"])
-                    self._assert_rendered(workflow, ws.project, name)
-
-    def test_build_skills_default_to_quick_review(self):
-        for name in ("bmad-build", "bmad-build-auto"):
-            with self.subTest(name):
-                ws = self._workspace()
-                skill = self._skill(ws, name)
-                snap = rs.render(ws.project, skill).parent
-                markdown = _markdown(snap)
-                self.assertIn("Write `review: quick` and `review_source: pinned`", markdown)
-                self.assertIn("Quick (`quick`)", markdown)
-                self.assertNotIn((snap / "review-prompts" / "edge-case-hunter.md").as_posix(), markdown)
 
     def test_skill_root_binds_bundled_scripts_to_the_installed_skill(self):
         ws = self._workspace()
@@ -888,15 +837,15 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_cli_from_nested_cwd_dispatches_one_absolute_workflow(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         workflow = self._entry(self._cli(ws.project, skill, cwd=ws.project / "nested" / "cwd"), ws.project, skill)
-        self._assert_rendered(workflow, ws.project, "bmad-build")
+        self._assert_rendered(workflow, ws.project, "bmad-agent-po")
         self.assertFalse((ws.bmad / "scripts" / "__pycache__").exists())
         self.assertFalse((skill / "__pycache__").exists())
 
     def test_identical_input_and_unreferenced_config_reuse_bytes(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         first = rs.render(ws.project, skill)
         first_files = _files(first.parent)
         self.assertEqual(rs.render(ws.project, skill), first)
@@ -909,7 +858,12 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_referenced_config_and_source_changes_publish_new_generations(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build-auto")
+        skill = self._fixture_skill(
+            ws,
+            "[workflow]\n",
+            '{{ config.output_folder }}\nRead `{{ rendered("plan-template.md") }}`.\n',
+            **{"plan-template.md": "template\n"},
+        )
         before = rs.render(ws.project, skill)
         before_files = _files(before.parent)
         (ws.bmad / "custom" / "config.toml").write_text(
@@ -918,7 +872,7 @@ class RenderSkillTests(unittest.TestCase):
         )
         after_config = rs.render(ws.project, skill)
         self.assertNotEqual(after_config, before)
-        self.assertIn("/impl-v2/", after_config.read_text(encoding="utf-8"))
+        self.assertIn("/impl-v2", after_config.read_text(encoding="utf-8"))
         self.assertTrue(before.exists())
 
         (skill / "plan-template.md").write_text(
@@ -956,7 +910,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_shared_runtime_keeps_distinct_root_bound_snapshots(self):
         first = self._workspace()
-        skill = self._skill(first, "bmad-build")
+        skill = self._skill(first, "bmad-agent-po")
         second = self._workspace(name="other", shared_bmad=first.bmad)
         one = rs.render(first.project, skill)
         two = rs.render(second.project, skill)
@@ -966,7 +920,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_concurrent_cli_renderers_reuse_one_complete_generation(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda _: self._cli(ws.project, skill), range(2)))
         entries = [self._entry(result, ws.project, skill) for result in results]
@@ -975,7 +929,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_malformed_config_and_customization_halt_without_traceback(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         (ws.bmad / "custom" / "config.toml").write_text("[core\nbad", encoding="utf-8")
         result = self._cli(ws.project, skill)
         self.assertNotEqual(result.returncode, 0)
@@ -996,7 +950,7 @@ class RenderSkillTests(unittest.TestCase):
             "",
         )
         ws = self._workspace(config=missing)
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         result = self._cli(ws.project, skill)
         self.assertIn("missing config value", result.stdout)
 
@@ -1005,12 +959,16 @@ class RenderSkillTests(unittest.TestCase):
             "output_folder = 42",
         )
         ws = self._workspace(config=wrong)
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         result = self._cli(ws.project, skill)
         self.assertIn("must be a string", result.stdout)
 
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._fixture_skill(
+            ws,
+            '[workflow]\n[[workflow.thorough_lenses]]\nid = "blind-hunter"\nname = "Blind"\ninstruction = "Run blind review."\n',
+            "{{ workflow.thorough_lenses }}\n",
+        )
         (ws.bmad / "custom" / f"{skill.name}.toml").write_text(
             '[[workflow.thorough_lenses]]\nid = 42\nname = "bad"\ninstruction = "bad"\n',
             encoding="utf-8",
@@ -1020,7 +978,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_customization_prose_is_not_rescanned_as_source_tokens(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._fixture_skill(ws, '[workflow]\non_complete = ""\n', "{{ workflow.on_complete }}\n")
         literal = '{{ rendered("step-04-review.md") }}'
         compile_literal = "{{ workflow.implementation_handoff }}"
         (ws.bmad / "custom" / f"{skill.name}.user.toml").write_text(
@@ -1033,12 +991,21 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_review_layer_override_guard_and_empty_layer_halt(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        review_step = (
+            '{% set active = workflow.thorough_lenses | selectattr("instruction") | list %}'
+            "{% for layer in active %}{{ layer.name }} (`{{ layer.id }}`)\n"
+            "Run only when: {{ layer.when }}\n{{ layer.instruction }}\n{% endfor %}"
+            "{% if not active %}No active review layers. HALT\n{% endif %}"
+        )
+        skill = self._fixture_skill(
+            ws,
+            '[workflow]\n[[workflow.thorough_lenses]]\nid = "blind-hunter"\nname = "Blind"\ninstruction = "Run blind review."\nwhen = "always"\n[[workflow.thorough_lenses]]\nid = "edge-hunter"\nname = "Edge"\ninstruction = "Run edge review."\nwhen = "always"\n',
+            'Read `{{ rendered("step-04-review.md") }}`.\n',
+            **{"step-04-review.md": review_step},
+        )
         (ws.bmad / "custom" / f"{skill.name}.toml").write_text(
             "\n".join(
                 [
-                    "[workflow]",
-                    'review = "thorough"',
                     "[[workflow.thorough_lenses]]",
                     'id = "blind-hunter"',
                     'name = "Replacement"',
@@ -1055,7 +1022,7 @@ class RenderSkillTests(unittest.TestCase):
         self.assertIn("Run replacement review.", review)
 
         defaults = tomllib.loads((skill / "customize.toml").read_text(encoding="utf-8"))
-        disabled = '[workflow]\nreview = "thorough"\n' + "\n".join(
+        disabled = "\n".join(
             f'[[workflow.thorough_lenses]]\nid = "{layer["id"]}"\nname = "disabled"\ninstruction = ""\n'
             for layer in defaults["workflow"]["thorough_lenses"]
         )
@@ -1063,21 +1030,9 @@ class RenderSkillTests(unittest.TestCase):
         review = (rs.render(ws.project, skill).parent / "step-04-review.md").read_text(encoding="utf-8")
         self.assertIn("No active review layers. HALT", review)
 
-    def test_non_empty_open_plan_override_reaches_both_terminal_routes(self):
-        ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
-        (ws.bmad / "custom" / f"{skill.name}.user.toml").write_text(
-            '[workflow]\nopen_plan = "OPEN-PLAN-SENTINEL {project-root} {plan_file}"\n',
-            encoding="utf-8",
-        )
-        snap = rs.render(ws.project, skill).parent
-        for name in ("step-05-present.md", "step-oneshot.md"):
-            rendered = (snap / name).read_text(encoding="utf-8")
-            self.assertIn("OPEN-PLAN-SENTINEL {project-root} {plan_file}", rendered)
-
     def test_installed_renderer_identity_change_publishes_a_new_generation(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         original = self._entry(self._cli(ws.project, skill), ws.project, skill)
         with (ws.bmad / "scripts" / "render_skill.py").open("a", encoding="utf-8") as handle:
             handle.write("\n# renderer identity change\n")
@@ -1099,12 +1054,12 @@ class RenderSkillTests(unittest.TestCase):
     def test_ambiguous_shorthand_and_source_symlink_escape_halt(self):
         config = _team_config(Path("project")) + '\n[modules.bmm]\noutput_folder = "{project-root}/dup"\n'
         ws = self._workspace(config=config)
-        skill = self._skill(ws, "bmad-build")
+        skill = self._fixture_skill(ws, "[workflow]\n", "{{ config.output_folder }}\n")
         result = self._cli(ws.project, skill)
         self.assertIn("ambiguous config value", result.stdout)
 
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         outside = ws.outer / "outside.md"
         outside.write_text("outside\n", encoding="utf-8")
         (skill / "workflow.md").unlink()
@@ -1133,13 +1088,18 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_long_project_basename_is_bounded_in_the_snapshot_namespace(self):
         ws = self._workspace(name="project-" + ("x" * 220))
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         workflow = rs.render(ws.project, skill)
         self.assertLessEqual(len(workflow.parent.parent.name), 93)
 
     def test_snapshot_paths_stay_opaque_when_the_project_name_looks_like_tokens(self):
         ws = self._workspace(name="{{ workflow.on_complete }}-{{ config.output_folder }}")
-        skill = self._skill(ws, "bmad-build")
+        skill = self._fixture_skill(
+            ws,
+            "[workflow]\n",
+            'Read `{{ rendered("step-01-clarify-and-route.md") }}`.\n',
+            **{"step-01-clarify-and-route.md": "step\n"},
+        )
         workflow = rs.render(ws.project, skill)
         text = workflow.read_text(encoding="utf-8")
         match = re.search(r"`([^`]*step-01-clarify-and-route\.md)`", text)
@@ -1149,7 +1109,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_publication_failure_does_not_dispatch_or_alter_another_root(self):
         stable = self._workspace()
-        skill = self._skill(stable, "bmad-build")
+        skill = self._skill(stable, "bmad-agent-po")
         original = rs.render(stable.project, skill)
         original_files = _files(original.parent)
         broken = self._workspace(name="broken", shared_bmad=stable.bmad)
@@ -1166,7 +1126,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_corrupt_existing_destination_is_never_overwritten(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         workflow = rs.render(ws.project, skill)
         workflow.write_text(workflow.read_text(encoding="utf-8") + "corrupt", encoding="utf-8")
         result = self._cli(ws.project, skill)
@@ -1176,7 +1136,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_stray_file_in_generation_is_ignored_and_missing_output_is_named(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         workflow = rs.render(ws.project, skill)
         stray = workflow.parent / "Thumbs.db"
         stray.write_bytes(b"explorer")
@@ -1218,7 +1178,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_project_root_optional_infers_script_project_and_preserves_symlinked_bmad(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         result = self._run_raw_cli(
             ws.project / "_bmad" / "scripts" / "render_skill.py",
             ("--skill", str(skill)),
@@ -1231,7 +1191,7 @@ class RenderSkillTests(unittest.TestCase):
         # A symlinked _bmad/ must keep the caller's project root, not jump to the shared parent.
         shared = self._workspace()
         ws_linked = self._workspace(name="consumer", shared_bmad=shared.bmad)
-        linked_skill = self._skill(ws_linked, "bmad-build")
+        linked_skill = self._skill(ws_linked, "bmad-agent-po")
         linked_result = self._run_raw_cli(
             ws_linked.project / "_bmad" / "scripts" / "render_skill.py",
             ("--skill", str(linked_skill)),
@@ -1244,7 +1204,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_project_root_optional_walks_up_from_cwd_or_halts_when_missing(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         nested = ws.project / "a" / "b"
         nested.mkdir(parents=True)
         result = self._run_raw_cli(
@@ -1269,12 +1229,12 @@ class RenderSkillTests(unittest.TestCase):
     def test_skill_fallback_resolution_across_roots_project_and_home(self):
         ws = self._workspace()
         home = ws.outer / "home"
-        proj_agents = _copy_skill(ws.project / ".agents" / "skills" / "bmad-build", "bmad-build")
-        home_agents = _copy_skill(home / ".claude" / "skills" / "bmad-code-review", "bmad-code-review")
+        proj_agents = _copy_skill(ws.project / ".agents" / "skills" / "bmad-agent-po", "bmad-agent-po")
+        home_agents = _copy_skill(home / ".claude" / "skills" / "bmad-retrospective", "bmad-retrospective")
         extra_root = ws.outer / "extra-root"
-        extra_skill = _copy_skill(extra_root / "bmad-build", "bmad-build")
+        extra_skill = _copy_skill(extra_root / "bmad-agent-po", "bmad-agent-po")
         other_root = ws.outer / "other-root"
-        _copy_skill(other_root / "bmad-build", "bmad-build")
+        _copy_skill(other_root / "bmad-agent-po", "bmad-agent-po")
 
         def assert_selected(result: subprocess.CompletedProcess[str], expected: Path) -> None:
             entry = self._entry(result, ws.project, expected)
@@ -1282,7 +1242,7 @@ class RenderSkillTests(unittest.TestCase):
             self.assertEqual(manifest["inputs"]["skill_root"], str(expected.resolve()))
 
         # Misderived harness path and bare skill name resolve cleanly via project dot-skills root.
-        for token in ("bmad-build", "/bogus/provider/skills/bmad-build"):
+        for token in ("bmad-agent-po", "/bogus/provider/skills/bmad-agent-po"):
             res = self._run_raw_cli(
                 ws.project / "_bmad" / "scripts" / "render_skill.py",
                 ("--skill", token),
@@ -1294,7 +1254,7 @@ class RenderSkillTests(unittest.TestCase):
         # Tier 1: explicit --root precedence picks first matching root over another --root or project root.
         tiered = self._run_raw_cli(
             ws.project / "_bmad" / "scripts" / "render_skill.py",
-            ("--skill", "/wrong/bmad-build", "--root", str(extra_root), "--root", str(other_root)),
+            ("--skill", "/wrong/bmad-agent-po", "--root", str(extra_root), "--root", str(other_root)),
             cwd=ws.project,
             home=home,
         )
@@ -1303,7 +1263,7 @@ class RenderSkillTests(unittest.TestCase):
         # Tier 3: global user-home dot-skills root resolves when absent from project roots.
         from_home = self._run_raw_cli(
             ws.project / "_bmad" / "scripts" / "render_skill.py",
-            ("--skill", "__versions__/bmad-code-review"),
+            ("--skill", "__versions__/bmad-retrospective"),
             cwd=ws.project,
             home=home,
         )
@@ -1312,26 +1272,26 @@ class RenderSkillTests(unittest.TestCase):
         # Symlinked alias in another project tool folder deduplicates cleanly to one target.
         claude_dir = ws.project / ".claude" / "skills"
         claude_dir.mkdir(parents=True)
-        (claude_dir / "bmad-build").symlink_to(proj_agents, target_is_directory=True)
+        (claude_dir / "bmad-agent-po").symlink_to(proj_agents, target_is_directory=True)
         deduped = self._run_raw_cli(
             ws.project / "_bmad" / "scripts" / "render_skill.py",
-            ("--skill", "bmad-build"),
+            ("--skill", "bmad-agent-po"),
             cwd=ws.project,
             home=home,
         )
         assert_selected(deduped, proj_agents)
 
         # Genuinely distinct duplicate project directories halt as ambiguous rather than guessing.
-        (claude_dir / "bmad-build").unlink()
-        _copy_skill(claude_dir / "bmad-build", "bmad-build")
+        (claude_dir / "bmad-agent-po").unlink()
+        _copy_skill(claude_dir / "bmad-agent-po", "bmad-agent-po")
         ambiguous = self._run_raw_cli(
             ws.project / "_bmad" / "scripts" / "render_skill.py",
-            ("--skill", "bmad-build"),
+            ("--skill", "bmad-agent-po"),
             cwd=ws.project,
             home=home,
         )
         self.assertEqual(ambiguous.returncode, 1, ambiguous.stdout + ambiguous.stderr)
-        self.assertIn("HALT: skill 'bmad-build' matches multiple directories", ambiguous.stdout)
+        self.assertIn("HALT: skill 'bmad-agent-po' matches multiple directories", ambiguous.stdout)
 
         # Missing skill and regular-file skill paths halt cleanly.
         not_found = self._run_raw_cli(
@@ -1387,7 +1347,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_require_version_accepts_supported_and_halts_on_newer_or_invalid_version(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         for version in ("1", str(rs.RENDERER_VERSION)):
             res = self._cli(ws.project, skill, args=("--require-version", version))
             self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -1398,7 +1358,7 @@ class RenderSkillTests(unittest.TestCase):
             ("two", "invalid int value"),
         ):
             ws_bad = self._workspace()
-            skill_bad = self._skill(ws_bad, "bmad-build")
+            skill_bad = self._skill(ws_bad, "bmad-agent-po")
             res = self._cli(ws_bad.project, skill_bad, args=("--require-version", bad))
             self.assertEqual(res.returncode, 1)
             self.assertTrue(res.stdout.startswith("HALT:"), res.stdout)
@@ -1408,7 +1368,7 @@ class RenderSkillTests(unittest.TestCase):
 
     def test_stale_pre_version_renderer_rejects_skill_md_command(self):
         ws = self._workspace()
-        skill = self._skill(ws, "bmad-build")
+        skill = self._skill(ws, "bmad-agent-po")
         stale = (
             "#!/usr/bin/env python3\n"
             "# /// script\n"

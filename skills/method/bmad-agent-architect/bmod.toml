@@ -1,21 +1,21 @@
 [skill]
 bmod = "bmod-method"
-source = "github:bmad-code-org/BMAD-METHOD/skills/method"
+source = "plugin:loom-kit"
 required_skills = [
-  { skill = "bmad-facilitate", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-facilitate", source = "plugin:loom-kit" },
 ]
 recommended_skills = [
   "bmad-agent-po",
   "bmad-agent-pm",
   "bmad-project-context",
-  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
-  { skill = "bmad-advanced-elicitation", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-party-mode", source = "plugin:loom-kit" },
+  { skill = "bmad-advanced-elicitation", source = "plugin:loom-kit" },
 ]
 
 [skill.help]
 persona = "Winston, Architect"
 phase = "plan"
 when = "Architecture spines, technical seams, APIs, ADRs, security"
-not_when = "One bounded story fitting existing patterns (bmad-build)"
+not_when = "One bounded story fitting existing patterns (Loom)"
 writes = "{output_folder}/{active_initiative}/<id>-<slug>/<id>-<slug>.md"
 after = ["bmad-agent-po"]

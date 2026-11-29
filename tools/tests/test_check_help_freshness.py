@@ -25,14 +25,14 @@ class HelpFreshnessTest(unittest.TestCase):
         )
         write(
             self.root / "skills" / "method" / "bmod-method" / "help" / "routing.toml",
-            '[module]\nrole = "Method"\n[[routes]]\nkind = "entry"\nwhen = "story"\nrecommend = "bmad-build"\n',
+            '[module]\nrole = "Method"\n[[routes]]\nkind = "entry"\nwhen = "story"\nrecommend = "bmad-fixture-main"\n',
         )
         write(
-            self.root / "skills" / "method" / "bmad-build" / "SKILL.md",
-            "---\nname: bmad-build\ndescription: x\n---\n",
+            self.root / "skills" / "method" / "bmad-fixture-main" / "SKILL.md",
+            "---\nname: bmad-fixture-main\ndescription: x\n---\n",
         )
         write(
-            self.root / "skills" / "method" / "bmad-build" / "bmod.toml",
+            self.root / "skills" / "method" / "bmad-fixture-main" / "bmod.toml",
             '[skill]\nbmod = "bmod-method"\nsource = "github:x/y"\n\n[skill.help]\nwhen = "Build story"\n',
         )
 
@@ -40,8 +40,8 @@ class HelpFreshnessTest(unittest.TestCase):
         problems = freshness.check_freshness(
             self.root,
             [
-                ("M", "skills/method/bmad-build/SKILL.md"),
-                ("M", "skills/method/bmad-build/references/details.md"),
+                ("M", "skills/method/bmad-fixture-main/SKILL.md"),
+                ("M", "skills/method/bmad-fixture-main/references/details.md"),
             ],
         )
         self.assertEqual(problems, [])
@@ -142,7 +142,7 @@ class HelpFreshnessTest(unittest.TestCase):
                 "--repo-root",
                 str(self.root),
                 "--files",
-                "M:skills/method/bmad-build/SKILL.md",
+                "M:skills/method/bmad-fixture-main/SKILL.md",
                 "--json",
             ]
         )
@@ -239,7 +239,7 @@ class HelpFreshnessTest(unittest.TestCase):
 
             # Edit a route's `why` -> MUST trigger even though ROUTE_LINE_RE wasn't matching why
             routing.write_text(
-                '[module]\nrole = "Method"\n[[routes]]\nkind = "entry"\nwhen = "story"\nrecommend = "bmad-build"\nwhy = "Changed reason"\n',
+                '[module]\nrole = "Method"\n[[routes]]\nkind = "entry"\nwhen = "story"\nrecommend = "bmad-fixture-main"\nwhy = "Changed reason"\n',
                 encoding="utf-8",
             )
             self.assertTrue(
@@ -248,11 +248,13 @@ class HelpFreshnessTest(unittest.TestCase):
             self.assertEqual(freshness.main(["--repo-root", str(self.root), "--base-ref", "dev", "--working-tree"]), 1)
 
             # Unchanged [skill.help] in modified bmod.toml must NOT satisfy template addition
-            bmad_bmod = self.root / "skills" / "method" / "bmad-build" / "bmod.toml"
+            bmad_bmod = self.root / "skills" / "method" / "bmad-fixture-main" / "bmod.toml"
             bmad_bmod.write_text(
                 bmad_bmod.read_text(encoding="utf-8") + '\n[extra]\nnote = "unrelated"\n', encoding="utf-8"
             )
-            self.assertFalse(freshness.skill_help_changed(self.root, "skills/method/bmad-build/bmod.toml", "dev", None))
+            self.assertFalse(
+                freshness.skill_help_changed(self.root, "skills/method/bmad-fixture-main/bmod.toml", "dev", None)
+            )
 
 
 if __name__ == "__main__":

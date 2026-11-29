@@ -18,5 +18,5 @@ Long-running projects accumulate hundreds of planning files, oversized code file
 
 ## Code bloat & `deferred-work.md` triage
 
-- **Prevent 1,500+ line files:** Agent-built code drifts toward duplication and oversized files across 30–50+ stories. Run an explicit refactoring pass at the end of each epic (driven by `bmad-retrospective` drift findings) as its own `bmad-build` task with E2E/unit tests in place.
+- **Prevent 1,500+ line files:** Agent-built code drifts toward duplication and oversized files across 30–50+ stories. Run an explicit refactoring pass at the end of each epic (driven by `bmad-retrospective` drift findings) as its own story built in Loom with E2E/unit tests in place.
 - **Triage `deferred-work.md` regularly:** Review deferred items at epic boundaries (or between autonomous runs): promote real work into `backlog/` or the next epic via Sofia, and drop noise before hundreds of stale notes accumulate.

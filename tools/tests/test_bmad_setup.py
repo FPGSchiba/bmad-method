@@ -3022,11 +3022,11 @@ class BmadConfigScopeTests(unittest.TestCase):
 
             # A project that set up before this rule existed is owed a setup, which adds it.
             (render / ".gitignore").unlink()
-            write(render / "bmad-build" / "snapshot.md", "rendered\n")
+            write(render / "bmad-fixture-main" / "snapshot.md", "rendered\n")
             self.assertEqual(status_report(self, project, skill)["next"], "bmad setup")
             self.assertTrue(setup_report(self, project, skill)["changed"])
             self.assertEqual((render / ".gitignore").read_text(encoding="utf-8"), "*\n!.gitignore\n")
-            self.assertEqual((render / "bmad-build" / "snapshot.md").read_text(encoding="utf-8"), "rendered\n")
+            self.assertEqual((render / "bmad-fixture-main" / "snapshot.md").read_text(encoding="utf-8"), "rendered\n")
             if shutil.which("git"):
                 env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
                 subprocess.run(["git", "init", "-q"], cwd=project, env=env, check=True)
@@ -3036,7 +3036,9 @@ class BmadConfigScopeTests(unittest.TestCase):
                     return subprocess.run(command, cwd=project, env=env, capture_output=True, text=True)
 
                 self.assertTrue(
-                    check_ignore("_bmad/render/bmad-build/snapshot.md").stdout.startswith("_bmad/render/.gitignore:1:*")
+                    check_ignore("_bmad/render/bmad-fixture-main/snapshot.md").stdout.startswith(
+                        "_bmad/render/.gitignore:1:*"
+                    )
                 )
                 self.assertTrue(
                     check_ignore("_bmad/render/.gitignore").stdout.startswith("_bmad/render/.gitignore:2:!.gitignore")
@@ -3697,7 +3699,7 @@ class BmadRetiredSkillTests(unittest.TestCase):
         self.tool_skills = self.project / ".claude" / "skills"
 
     def method(
-        self, *, renamed=(), removed=(), skills=("bmad-new", "bmad-code-review"), update_source=BMAD_SOURCE
+        self, *, renamed=(), removed=(), skills=("bmad-new", "bmad-fixture-review"), update_source=BMAD_SOURCE
     ) -> None:
         write_bmod(self.installed, "bmod-method", "method", skills=skills, update_source=update_source)
         write(self.installed / "bmod-method" / "retired.toml", retired_toml(renamed, removed))
@@ -3767,7 +3769,7 @@ class BmadRetiredSkillTests(unittest.TestCase):
     def test_a_v6_skill_left_behind_is_offered_and_a_current_name_is_left_alone(self):
         self.method(removed=("bmad-sprint-planning",))
         self.tool_skill("bmad-sprint-planning")
-        self.tool_skill("bmad-code-review")
+        self.tool_skill("bmad-fixture-review")
 
         report = setup_report(self, self.project, self.skill)
         self.assertEqual([entry["skill"] for entry in report["retired_skills"]], ["bmad-sprint-planning"])
@@ -3775,7 +3777,7 @@ class BmadRetiredSkillTests(unittest.TestCase):
 
         setup_report(self, self.project, self.skill, "--remove-retired", "bmad-sprint-planning")
         self.assertFalse((self.tool_skills / "bmad-sprint-planning").exists())
-        self.assertTrue((self.tool_skills / "bmad-code-review" / "SKILL.md").is_file())
+        self.assertTrue((self.tool_skills / "bmad-fixture-review" / "SKILL.md").is_file())
 
     def test_a_removed_skills_customization_is_reported_and_kept(self):
         self.method(removed=("bmad-gone",))
@@ -3944,21 +3946,21 @@ class BmadRetiredSkillTests(unittest.TestCase):
         self.assertFalse((installed / "bmad-old").exists())
 
     def test_only_retired_names_can_be_removed(self):
-        self.method(removed=("bmad-old",), skills=("bmad-new", "bmad-code-review"))
-        self.tool_skill("bmad-code-review")
+        self.method(removed=("bmad-old",), skills=("bmad-new", "bmad-fixture-review"))
+        self.tool_skill("bmad-fixture-review")
         self.tool_skill("bmad-old")
         write(self.project / "skills-lock.json", "{ not json")
-        for names in (("bmad-code-review",), ("bmad-old",)):
+        for names in (("bmad-fixture-review",), ("bmad-old",)):
             with self.subTest(names=names):
                 result = run_setup_python(self.project, self.skill, "--remove-retired", *names)
                 self.assertEqual(result.returncode, 1)
                 self.assertTrue(result.stderr.startswith("error: "), msg=result.stderr)
-        self.assertTrue((self.tool_skills / "bmad-code-review").is_dir())
+        self.assertTrue((self.tool_skills / "bmad-fixture-review").is_dir())
         self.assertTrue((self.tool_skills / "bmad-old").is_dir(), msg="a bad lock stops the run before any delete")
 
     def test_a_name_a_module_still_lists_is_not_retired(self):
-        self.method(removed=("bmad-code-review",))
-        self.tool_skill("bmad-code-review")
+        self.method(removed=("bmad-fixture-review",))
+        self.tool_skill("bmad-fixture-review")
         self.assertEqual(setup_report(self, self.project, self.skill)["retired_skills"], [])
 
     def test_an_unusable_retired_file_is_a_problem_and_setup_carries_on(self):
@@ -4252,7 +4254,7 @@ class WindowsHardeningTests(unittest.TestCase):
             bmad = root / "_bmad"
             custom = bmad / "custom"
             custom.mkdir(parents=True)
-            write(custom / "bmad-build.toml", "[workflow]\nroute = 'oneshot'\n")
+            write(custom / "bmad-fixture-main.toml", "[workflow]\nroute = 'oneshot'\n")
             target = root / "shared-custom"
             target.mkdir()
             src = root / "skill-src"
@@ -4268,7 +4270,7 @@ class WindowsHardeningTests(unittest.TestCase):
             self.assertEqual(len(created_junctions), 1)
             self.assertEqual(created_junctions[0][0], target)
             self.assertEqual(created_junctions[0][1].name, "custom")
-            self.assertFalse((custom / "bmad-build.toml").exists())
+            self.assertFalse((custom / "bmad-fixture-main.toml").exists())
 
     def test_rmtree_force_clears_readonly_bits_inside_the_tree_only(self):
         setup = load_setup()
@@ -4370,7 +4372,7 @@ class WindowsHardeningTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             shared = root / "shared-custom"
-            write(shared / "bmad-build.toml", "[workflow]\nroute = 'full'\n")
+            write(shared / "bmad-fixture-main.toml", "[workflow]\nroute = 'full'\n")
             project = root / "project"
             skill = root / "skill"
             write(skill / "scripts" / "setup.py", "print('v1')\n")
@@ -4380,7 +4382,7 @@ class WindowsHardeningTests(unittest.TestCase):
             setup.ensure_dir(project / "_bmad-output")
             setup.materialize_bmad(project, skill, '[core]\noutput_folder = "_bmad-output"\n', {})
             self.assertTrue(setup.is_junction(project / "_bmad" / "custom"))
-            self.assertEqual((shared / "bmad-build.toml").read_text(), "[workflow]\nroute = 'full'\n")
+            self.assertEqual((shared / "bmad-fixture-main.toml").read_text(), "[workflow]\nroute = 'full'\n")
 
             self.assertEqual(sorted(p.name for p in project.iterdir()), ["_bmad", "_bmad-output"])
 
@@ -4391,7 +4393,7 @@ class WindowsHardeningTests(unittest.TestCase):
             _winapi.CreateJunction(str(shared), str(stale / "nested-link"))
             setup.rmtree_force(stale)
             self.assertFalse(stale.exists())
-            self.assertEqual((shared / "bmad-build.toml").read_text(), "[workflow]\nroute = 'full'\n")
+            self.assertEqual((shared / "bmad-fixture-main.toml").read_text(), "[workflow]\nroute = 'full'\n")
 
             j1 = root / "j1"
             j2 = root / "j2"
@@ -4401,7 +4403,7 @@ class WindowsHardeningTests(unittest.TestCase):
             setup.rmtree_force(j2)
             self.assertFalse(setup.present(j1))
             self.assertFalse(setup.present(j2))
-            self.assertEqual((shared / "bmad-build.toml").read_text(), "[workflow]\nroute = 'full'\n")
+            self.assertEqual((shared / "bmad-fixture-main.toml").read_text(), "[workflow]\nroute = 'full'\n")
 
     def test_first_setup_flag_covers_zero_script_modules_on_initial_and_question_setup(self):
         with tempfile.TemporaryDirectory() as temp_dir:
