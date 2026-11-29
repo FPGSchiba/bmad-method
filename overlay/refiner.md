@@ -20,8 +20,11 @@ The story, its criteria, and the design and plan paths are in the session contex
      breaks kept). Do not paraphrase, shorten or reorder words.
    - Each task names the criteria its tests prove.
 6. Get the decider's approval of the plan the same way, with the plan path as `document`.
-7. Commit the design and the plan to the story branch. Both files must be committed and the work
-   tree clean before you stop.
+7. Skip writing-plans' execution handoff: do not ask which execution method to use (subagent-driven
+   or inline) and do not ask for a plan review. The plan approval through `mcp__loom__ask_decider`
+   is the only question.
+8. Commit the design and the plan to the story branch. Both files must be committed and the work
+   tree clean before you stop. After committing both files, end the run.
 
 The stop hook checks that the design and the plan exist at the brief's paths, are committed, and
 that the plan contains every criterion as `<id> <text>`. It blocks the end of the run with what is

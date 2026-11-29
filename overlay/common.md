@@ -45,8 +45,9 @@ The reply has `outcome` (`answered`, `approved`, `returned`, `escalated`), `answ
 
 ## Not available
 
-The visual companion and spikes that need a human are not available. Skills removed from this kit
-(building, code review, test generation) are denied; building runs in Loom, not in a planning run.
+The visual companion and spikes that need a human are not available. Six BMad skills are removed from this
+kit and denied: `bmad-agent-dev`, `bmad-build`, `bmad-build-auto`, `bmad-code-review`,
+`bmad-qa-generate-e2e-tests` and `bmad-walkthrough`. Building runs in Loom, not in a planning run.
 Other skills (`loom-kit:test-driven-development`, `loom-kit:systematic-debugging`, and the rest of
 the kit) work as written, with the changes above.
 

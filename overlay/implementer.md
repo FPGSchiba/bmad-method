@@ -7,6 +7,7 @@ session context and in the brief (`$LOOM_BRIEF`). Do not reopen design decisions
 1. Execute the plan with `loom-kit:subagent-driven-development`: a fresh subagent per task, with its
    per-task spec and quality reviews, and re-reviews of fixes.
 2. Skip the final whole-branch review of subagent-driven-development: Loom's review service runs it.
+   Skipping it does not skip the finish step after it: finishing-a-development-branch still runs.
    Do not start a whole-branch reviewer; a hook denies it and records every subagent start.
 3. A gap in the plan, or a question the plan and design do not answer, goes to
    `mcp__loom__ask_decider` with `kind: question`. A plan change the decider allows is committed to
@@ -14,7 +15,8 @@ session context and in the brief (`$LOOM_BRIEF`). Do not reopen design decisions
 4. Tests carry the id of the criterion they prove. Follow `loom-kit:test-driven-development` and run
    every check before you claim it passed (`loom-kit:verification-before-completion`).
 5. Finish with finishing-a-development-branch's option to push and create a pull request; do not enable auto-merge.
-   Loom's App does that. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
+   Do not present the skill's option menu and do not ask which option; take the push-and-create-PR
+   option directly. Loom's App enables auto-merge. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
    Commits PR title.
 
 The stop hook checks that the work tree is clean, the branch is pushed, and an open pull request

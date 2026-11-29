@@ -8,11 +8,11 @@ REM loom on PATH: run `loom kit hook <event>`, stdin passed through.
 REM loom missing: print the deny / block / plain reason, exit 0.
 REM The Windows half needs no bash: it does the same job natively.
 
+if not defined LOOM_ROLE exit /b 0
 if "%~1"=="" (
     echo run-hook.cmd: missing event name >&2
     exit /b 1
 )
-if not defined LOOM_ROLE exit /b 0
 
 where loom >nul 2>nul
 if not errorlevel 1 (
@@ -33,14 +33,14 @@ exit /b 0
 CMDBLOCK
 
 # Unix half. `: << 'CMDBLOCK'` above made bash skip the cmd block.
+# Not a Loom worker: do nothing, say nothing (checked before anything else).
+[ -n "${LOOM_ROLE:-}" ] || exit 0
+
 event="${1:-}"
 if [ -z "$event" ]; then
   echo "run-hook.cmd: missing event name" >&2
   exit 1
 fi
-
-# Not a Loom worker: do nothing, say nothing.
-[ -n "${LOOM_ROLE:-}" ] || exit 0
 
 # Loom is there: hand over, keeping stdin and CLAUDE_PLUGIN_ROOT.
 if command -v loom >/dev/null 2>&1; then
