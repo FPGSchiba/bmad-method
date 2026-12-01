@@ -14,6 +14,11 @@ assignee: ""   # story: only a tracker's, via `tickets.py mirror`; cut on a cont
 refined: false   # story: true once the user approves its criteria; on a pulled story only if its entry has `refine = true`. Epic: false while unrefined (thin from slicing or standalone intake), until refined; else cut. Cut on a program or initiative
 hitl: false   # true when a person does part of the work; story only, cut on a container
 risk: [low|medium|high; container: a best guess until sliced, then its children's highest]
+# Loom (ignored by BMad's tools). Uncomment a line to use it:
+# key: ED-12   # Loom: project-unique key (letters, dash, number) on every epic and story
+# loom: ready   # Loom: ready | paused (absent = draft)
+# needs: [EN-4]   # Loom: prerequisites in other components, by key
+# origin: sliced   # Loom: only on stories the Loom slicer wrote
 ---
 
 <!-- Container contract: `program`, `initiative`, and `epic` files hold only the reconciled contract — Outcome, concise `R<n>`, `C<n>`, `Done when`, Boundaries, typed `References`, and `Notes`. Full PRD prose, journeys, seed lots, ADs, and UX mockups stay backlinked in `companions:` or `sources:`, never copied in. -->

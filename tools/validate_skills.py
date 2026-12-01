@@ -796,15 +796,15 @@ def validate_module_catalog(bmad_skill_dir: str, src_dir: str) -> list[dict]:
                 )
             )
             continue
-        if not entry["source"].strip().startswith("github:"):
+        if not entry["source"].strip().startswith(("github:", "plugin:")):
             findings.append(
                 _finding(
                     "CATALOG-01",
                     "Invalid Module Catalog Source",
                     "HIGH",
                     rel_file,
-                    f"Module {code!r} source {entry['source']!r} must start with 'github:'.",
-                    "Use a canonical github:<owner>/<repo>[/<path>] source.",
+                    f"Module {code!r} source {entry['source']!r} must start with 'github:' or 'plugin:'.",
+                    "Use a canonical github:<owner>/<repo>[/<path>] source, or plugin:<name> for a plugin-managed module.",
                 )
             )
         if not entry["docs_url"].strip().startswith("https://"):

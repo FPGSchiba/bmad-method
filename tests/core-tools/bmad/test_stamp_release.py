@@ -29,7 +29,7 @@ RECORD = (
 
 SKILL = f'[skill]\nbmod = "{{bmod}}"\nsource = "{SOURCE}"\n'
 
-MEMBERS = {"method": ("bmad-build", "bmad-fixture-a"), "core-tools": ("bmad", "bmad-flow")}
+MEMBERS = {"method": ("bmad-fixture-main", "bmad-fixture-a"), "core-tools": ("bmad", "bmad-flow")}
 
 
 def load_module(name: str, path: Path):
@@ -104,7 +104,7 @@ class StampReleaseTests(unittest.TestCase):
         self.assertIn("Stamped version 1.2.0 into 2 files", out)
         self.assertIn("skills/bmod-method/bmod.toml", out)
         self.assertIn("skills/bmod-core-tools/bmod.toml", out)
-        self.assertNotIn("skills/bmad-build/bmod.toml", out)
+        self.assertNotIn("skills/bmad-fixture-main/bmod.toml", out)
 
     def test_single_skill_module_is_stamped(self):
         make_tree(self.root)

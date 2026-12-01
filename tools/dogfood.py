@@ -43,10 +43,7 @@ DEFAULT_SKILLS = (
     "bmad",
     "bmod-method",
     "bmad-agent-po",
-    "bmad-build",
-    "bmad-code-review",
     "bmad-retrospective",
-    "bmad-walkthrough",
 )
 DEFAULT_AGENTS = ("claude-code", "codex")
 REQUIRED_SKILLS = ("bmad", "bmod-method")

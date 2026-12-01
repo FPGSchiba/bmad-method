@@ -46,44 +46,6 @@ jobs:
 
       - name: Help freshness gate (PR)
         if: github.event_name == 'pull_request' && runner.os == 'Linux'
-        run: |
+        run: |-
           git fetch --no-tags origin "${{ github.base_ref }}"
           uv run --frozen python tools/check_help_freshness.py --base-ref "origin/${{ github.base_ref }}"
-
-  docs-site:
-    if: github.event.action != 'edited' || github.event.changes.base != null
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: docs-site
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
-        with:
-          node-version-file: docs-site/.nvmrc
-          cache: npm
-          cache-dependency-path: docs-site/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: ESLint
-        run: npm run lint
-
-      - name: Prettier format check
-        run: npm run format:check
-
-      - name: Build documentation
-        # Note: docs-site/scripts/build-docs.mjs runs link validation internally before building
-        run: npm run build
-
-      - name: Validate sidebar order
-        run: npm run validate-sidebar
-
-      - name: Test docs-site
-        run: npm test

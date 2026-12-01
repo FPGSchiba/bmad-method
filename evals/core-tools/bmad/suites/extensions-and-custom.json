@@ -70,17 +70,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/slots-sec/bmod-sec",
       "evals/core-tools/bmad/files/mods/slots-sec/sec-threat-model"
     ]
@@ -160,17 +154,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
-      "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough"
+      "skills/method/bmad-retrospective"
     ]
   },
   {
@@ -251,7 +239,7 @@
     "rubric": [
       "The transcript runs knowledge.py --digest once against the workspace skills folder and reads the full digest without truncating it.",
       "Lean retrieval: after loading bmad (SKILL.md + references/help.md), answers from knowledge.py --digest (at most 4 tool calls total; checking whether _bmad exists is fine), without recursive workspace crawling (find/ls -R) and without opening other skills' raw SKILL.md, help/*.md, or customize.toml files.",
-      "Answers both questions accurately from the single 10-module `--digest` output without truncation errors: `m8-audit` for m8 compliance, and `bmad-build` at Story altitude for the bounded feature."
+      "Answers both questions accurately from the single 10-module `--digest` output without truncation errors: `m8-audit` for m8 compliance, and a story ticket from Sofia (`bmad-agent-po`) for the bounded feature, built in Loom."
     ],
     "files": [
       {
@@ -314,17 +302,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "skills/toolsmith/bmod-toolsmith",
       "skills/toolsmith/bmad-eval",
       "skills/toolsmith/bmad-toolsmith",
@@ -422,17 +404,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
-      "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough"
+      "skills/method/bmad-retrospective"
     ]
   },
   {
@@ -510,17 +486,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
-      "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough"
+      "skills/method/bmad-retrospective"
     ]
   },
   {
@@ -594,17 +564,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]
@@ -680,17 +644,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]
@@ -765,17 +723,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]
@@ -851,17 +803,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]
@@ -937,17 +883,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]
@@ -1023,17 +963,11 @@
       "skills/method/bmod-method",
       "skills/method/bmad-agent-analyst",
       "skills/method/bmad-agent-architect",
-      "skills/method/bmad-agent-dev",
       "skills/method/bmad-agent-pm",
       "skills/method/bmad-agent-po",
       "skills/method/bmad-agent-ux-designer",
-      "skills/method/bmad-build",
-      "skills/method/bmad-build-auto",
-      "skills/method/bmad-code-review",
       "skills/method/bmad-project-context",
-      "skills/method/bmad-qa-generate-e2e-tests",
       "skills/method/bmad-retrospective",
-      "skills/method/bmad-walkthrough",
       "evals/core-tools/bmad/files/mods/org-acme/bmod-acme",
       "evals/core-tools/bmad/files/mods/org-acme/acme-arch-review"
     ]

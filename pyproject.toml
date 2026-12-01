@@ -50,7 +50,7 @@ ignore = [
 [tool.rumdl]
 # The five rules markdownlint enforced before; the rest stay off.
 enable = ["MD001", "MD024", "MD026", "MD034", "MD037"]
-exclude = ["node_modules", "tools/tests/fixtures", "CODE_OF_CONDUCT.md", "docs-site/dist", "docs-site/.astro"]
+exclude = ["node_modules", "tools/tests/fixtures", "CODE_OF_CONDUCT.md"]
 
 [tool.rumdl.MD024]
 siblings-only = true

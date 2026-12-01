@@ -20,9 +20,8 @@ why = "Skip skill overhead for trivial bounded edits."
 [[routes]]
 kind = "entry"
 when = "1 bounded story (even 2+ sessions)"
-recommend = "bmad-build"
-alt = ["bmad-agent-po (backlog/)"]
-why = "60s preamble + 1-line check; promote on cross-epic coupling."
+recommend = "bmad-agent-po (backlog/)"
+why = "In this kit, building runs in Loom: mark the epic or story `loom: ready` in the planning repo."
 topic = "method/altitudes"
 
 [[routes]]
@@ -82,8 +81,8 @@ topic = "method/ticketing-and-epics"
 [[routes]]
 kind = "state"
 when = "Refined/ready stories exist"
-recommend = "bmad-build"
-why = "Fresh chat per story covering every AC."
+recommend = "Loom"
+why = "In this kit, building runs in Loom: mark the epic or story `loom: ready` in the planning repo."
 topic = "method/implementation-skills"
 
 [[routes]]
@@ -104,7 +103,7 @@ topic = "method/validation-skills"
 kind = "intent"
 when = "UX-first strategy, brand kit, website, UI audit, or Figma/Stitch/Claude Design"
 recommend = "bmad-agent-ux-designer"
-why = "Standalone UX templates need no active initiative; feeds Sofia/Amelia when ready."
+why = "Standalone UX templates need no active initiative; feeds Sofia when ready."
 topic = "bmad-agent-ux-designer/ux-designer"
 
 [[routes]]

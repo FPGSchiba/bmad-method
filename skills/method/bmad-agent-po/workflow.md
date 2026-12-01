@@ -111,7 +111,7 @@ Leave an epic with open product discovery `refined: false`, run the applicable c
         tickets/
           tickets.toml                        # every planned entry, pulled or not
           story-shoppers-build-a-cart.md      # pulled or Refined Story; id in frontmatter
-          story-shoppers-build-a-cart-plan.md # Amelia's local build plan + status
+          story-shoppers-build-a-cart-plan.md # local build plan + status
           story-shoppers-pay-less-plan.md     # a plan for an entry with no file
           spike-discount-engine-latency.md
   backlog/

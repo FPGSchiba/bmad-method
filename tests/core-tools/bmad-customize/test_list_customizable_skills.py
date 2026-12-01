@@ -182,13 +182,13 @@ class ScannerTest(unittest.TestCase):
         )
         _make_skill(
             extra_root,
-            "bmad-agent-dev",
+            "bmad-agent-fixture",
             '[agent]\nicon = "y"\n',
-            "---\nname: bmad-agent-dev\ndescription: Dev.\n---\n",
+            "---\nname: bmad-agent-fixture\ndescription: Dev.\n---\n",
         )
         result = MODULE.scan_skills([self.skills, extra_root], self.root)
         names = {a["name"] for a in result["agents"]}
-        self.assertEqual(names, {"bmad-agent-pm", "bmad-agent-dev"})
+        self.assertEqual(names, {"bmad-agent-pm", "bmad-agent-fixture"})
         self.assertEqual(len(result["scanned_roots"]), 2)
 
     def test_duplicate_skill_name_across_roots_first_wins(self):

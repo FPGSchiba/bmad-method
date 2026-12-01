@@ -158,8 +158,6 @@ class TestMapping(unittest.TestCase):
         for ref in (
             "_config/settings.yaml",
             "custom/mine.md",
-            "render/bmad-build/x.md",
-            "render/bmad-build-auto/x.md",
         ):
             self.assertIsNone(self.map(ref), ref)
 

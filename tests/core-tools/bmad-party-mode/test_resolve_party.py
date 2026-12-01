@@ -165,28 +165,28 @@ class TestInstalledCodesIsDefaultRoom(unittest.TestCase):
 class TestRoster(unittest.TestCase):
     GUESTS = {
         "pip": {"name": "Pip", "persona": "Asks why."},
-        "bmad-agent-dev": {"name": "Amelia", "persona": "Exact.", "skill": "bmad-agent-dev", "installed": False},
+        "bmad-agent-coder": {"name": "Remy", "persona": "Exact.", "skill": "bmad-agent-coder", "installed": False},
     }
 
     def test_guests_join_the_pool_and_never_the_default_room(self):
         col, idx, installed = rp.build_collective(AGENTS, [], self.GUESTS)
         self.assertEqual(installed, ["bmad-agent-analyst", "bmad-agent-pm"])
         self.assertEqual(col["pip"]["source"], "roster")
-        self.assertEqual(idx["amelia"], "bmad-agent-dev")
-        self.assertIs(col["bmad-agent-dev"]["installed"], False)
+        self.assertEqual(idx["remy"], "bmad-agent-coder")
+        self.assertIs(col["bmad-agent-coder"]["installed"], False)
 
     def test_a_group_can_seat_a_guest_and_an_agent_whose_skill_is_absent(self):
         col, idx, _ = rp.build_collective(AGENTS, [], self.GUESTS)
-        detail = rp.group_detail({"id": "room", "members": ["analyst", "pip", "dev"]}, col, idx)
-        self.assertEqual([m["name"] for m in detail["members"]], ["Mary", "Pip", "Amelia"])
+        detail = rp.group_detail({"id": "room", "members": ["analyst", "pip", "coder"]}, col, idx)
+        self.assertEqual([m["name"] for m in detail["members"]], ["Mary", "Pip", "Remy"])
         self.assertEqual(detail["unresolved"], [])
 
     def test_a_short_alias_two_codes_claim_resolves_to_neither(self):
-        agents = {"bmad-agent-dev": {"name": "Amelia"}, "bmad-cis-agent-dev": {"name": "Devi"}}
+        agents = {"bmad-agent-coder": {"name": "Remy"}, "bmad-cis-agent-coder": {"name": "Devi"}}
         col, idx, _ = rp.build_collective(agents, [])
-        members, unresolved = rp.resolve_members(["dev", "bmad-cis-agent-dev", "amelia"], col, idx)
-        self.assertEqual([m["name"] for m in members], ["Devi", "Amelia"])
-        self.assertEqual(unresolved, ["dev"])
+        members, unresolved = rp.resolve_members(["coder", "bmad-cis-agent-coder", "remy"], col, idx)
+        self.assertEqual([m["name"] for m in members], ["Devi", "Remy"])
+        self.assertEqual(unresolved, ["coder"])
 
     def test_what_the_roster_could_not_use_is_passed_on(self):
         absent = "module record bmod-demo is not installed; it is named by demo-one; install it with `npx skills add acme/tools --skill bmod-demo`"
@@ -264,15 +264,15 @@ class TestCheckCodes(unittest.TestCase):
     def test_detects_alias_name_guest_custom_and_ignores_ambiguous_alias(self):
         agents = {
             **AGENTS,
-            "bmad-agent-dev": {"name": "Amelia", "icon": "💻", "title": "Dev", "module": "bmm"},
-            "foo-agent-dev": {"name": "Devon", "icon": "💻", "title": "Other Dev", "module": "foo"},
+            "bmad-agent-coder": {"name": "Remy", "icon": "💻", "title": "Dev", "module": "bmm"},
+            "foo-agent-coder": {"name": "Devon", "icon": "💻", "title": "Other Dev", "module": "foo"},
         }
         guests = {"pip": {"name": "Pip", "title": "Helper", "module": "bmm"}}
         custom = [{"code": "sec-hawk", "name": "Vex", "title": "Security"}]
         collective, index, _ = rp.build_collective(agents, custom, guests)
 
         result = rp.check_codes(
-            ["analyst", "MARY", "sec-hawk", "vex", "pip", "foo-agent-analyst", "dev", "morpheus"],
+            ["analyst", "MARY", "sec-hawk", "vex", "pip", "foo-agent-analyst", "coder", "morpheus"],
             collective,
             index,
         )
@@ -324,7 +324,7 @@ class TestCheckCodes(unittest.TestCase):
             ],
         )
         # Ambiguous shared alias `dev` resolves to neither agent in build_collective, so clear matches it.
-        self.assertEqual(result["clear"], ["dev", "morpheus"])
+        self.assertEqual(result["clear"], ["coder", "morpheus"])
 
     def test_verdict_matches_what_adding_the_member_does(self):
         guests = {"pip": {"name": "Pip"}}

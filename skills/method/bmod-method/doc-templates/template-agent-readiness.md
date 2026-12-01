@@ -4,7 +4,7 @@ template: agent-readiness
 version: 1.0.0
 category: codebase-readiness
 description: "Diagnose a codebase for agentic delivery friction, doc/comment noise, and pattern drift."
-not_for: "Writing or refreshing `AGENTS.md` directly (`bmad-project-context`); greenfield architecture (`arch-spine`); reviewing one PR (`bmad-code-review`)."
+not_for: "Writing or refreshing `AGENTS.md` directly (`bmad-project-context`); greenfield architecture (`arch-spine`); reviewing one PR (Loom)."
 agents: [bmad-agent-architect]
 facilitation_order: [repository-baseline, pattern-consistency, attention-and-doc-hygiene, comment-hygiene, modularity-and-context-fit, feedback-loops-and-guardrails, remediation-backlog, executive-scorecard]
 guidance: guidance-method.md
@@ -100,6 +100,6 @@ updated: ""
 ## Remediation backlog
 <!--
   - Assemble a sequenced, bounded cleanup plan ordered by `(churn × risk)`: characterization or E2E tests first, deterministic checks/doc pruning early, pattern/module refactors in separate single-concern slices.
-  - Format each slice so Sofia (`bmad-agent-po`) or Amelia (`bmad-build`) can execute it directly: slice title, target files/patterns, test gate, and verification command.
+  - Format each slice so Sofia (`bmad-agent-po`) can execute it directly: slice title, target files/patterns, test gate, and verification command.
   - Done when every finding from the six dimensions either maps to a bounded slice or is marked accepted/deferred.
 -->

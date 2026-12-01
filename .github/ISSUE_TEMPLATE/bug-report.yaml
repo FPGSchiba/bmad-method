@@ -15,7 +15,7 @@ body:
     attributes:
       label: Description
       description: Clear and concise description of what the bug is
-      placeholder: e.g., When I run bmad-build, it halts on step 3
+      placeholder: e.g., When I run bmad setup, it halts on step 3
     validations:
       required: true
 

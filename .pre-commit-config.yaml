@@ -1,6 +1,6 @@
 # Runs at commit time (uv run pre-commit install) and over the whole tree
 # from tools/quality.py. Revisions are bumped with `uv run pre-commit autoupdate`.
-exclude: ^(docs-site/|.*/tests/fixtures/)
+exclude: ^(vendor/superpowers/|.*/tests/fixtures/)
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit

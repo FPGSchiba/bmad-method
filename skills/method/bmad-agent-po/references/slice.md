@@ -97,7 +97,7 @@ With the draft, name parallel work and deferred scope. A split while planning ad
 
 Re-run the Set check in `validate.md` across the approved story set so every epic `R<n>` (both functional and instrumentation) is proven by at least one criterion and results satisfy `Done when`. Then run `tickets.py status <initiative folder>` (or epic folder if standalone), repoint any `blocks` entries waiting on this epic to the exact entry, clear any `unpinned_after`, `undeclared_after`, or `order_conflict`, and commit — or on a tracker, offer to publish **after** the stories are approved (`board.md`) so each story is sent once and complete.
 
-Report the `ready_to_start` approved stories (and any `ready_to_refine` stories left thin), inviting the user to start a fresh chat for `bmad-build`.
+Report the `ready_to_start` approved stories (and any `ready_to_refine` stories left thin), and pointing the user to Loom. In this kit, building runs in Loom: mark the epic or story `loom: ready` in the planning repo.
 
 ## Re-slicing
 

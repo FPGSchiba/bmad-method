@@ -1,12 +1,11 @@
 """Run every check CI runs, in the same order.
 
 Usage: uv run --frozen tools/quality.py
-Requires `uv sync --frozen` and `npm ci` in docs-site/ to have run.
+Requires `uv sync --frozen` to have run.
 
 The Python side (ruff, rumdl, yamllint, yamlfix, JSON, validators, pytest) is
 the pre-commit hook set over the whole tree, followed by the help freshness gate
-against `origin/dev` when available. The docs-site side is that directory's
-own npm scripts.
+against `origin/dev` when available.
 """
 
 from __future__ import annotations
@@ -17,7 +16,6 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "docs-site"
 
 PYTHON_STEP: tuple[Path, list[str]] = (
     ROOT,
@@ -36,13 +34,6 @@ FRESHNESS_STEP: tuple[Path, list[str]] = (
         "--working-tree",
     ],
 )
-SITE_STEPS: list[tuple[Path, list[str]]] = [
-    (SITE, ["npm", "run", "lint"]),
-    (SITE, ["npm", "run", "format:check"]),
-    (SITE, ["npm", "run", "build"]),
-    (SITE, ["npm", "run", "validate-sidebar"]),
-    (SITE, ["npm", "test"]),
-]
 
 
 def _has_origin_dev() -> bool:
@@ -62,7 +53,6 @@ def main() -> int:
         steps.append(FRESHNESS_STEP)
     else:
         print("note: skipping help freshness check (origin/dev has no local merge base)", flush=True)
-    steps.extend(SITE_STEPS)
 
     for cwd, step in steps:
         where = "" if cwd == ROOT else f" (in {cwd.relative_to(ROOT)})"
