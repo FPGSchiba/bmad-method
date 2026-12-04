@@ -8,7 +8,9 @@ The story, its criteria, and the design and plan paths are in the session contex
    reopen scope or criteria; if one is wrong or impossible, call `mcp__loom__ask_decider`
    (`kind: question`) and, if it is not settled, escalate by stopping as the outcomes say.
 2. Write the design to the brief's design path. Name, for each part, the tool or crate that does it,
-   or why custom code is needed.
+   or why custom code is needed. End the design with the section `## Decisions during refinement`:
+   one list entry per question the decider answered, with the question, the answer, and what the
+   design does because of it. If no question was asked, the section says so in one line.
 3. Check the design with a fresh subagent (the builder check of the brainstorming skill): it has
    never seen your session and reads only the design and the story. Fix what it finds.
 4. Get the decider's approval: `mcp__loom__ask_decider` with `kind: approval` and `document` set to

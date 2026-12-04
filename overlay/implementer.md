@@ -17,7 +17,13 @@ session context and in the brief (`$LOOM_BRIEF`). Do not reopen design decisions
 5. Finish with finishing-a-development-branch's option to push and create a pull request; do not enable auto-merge.
    Do not present the skill's option menu and do not ask which option; take the push-and-create-PR
    option directly. Loom decides whether to enable auto-merge. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
-   Commits PR title.
+   Commits PR title. End the PR body with these two lines, values from the brief (`story.key`,
+   `run_id`):
+
+       Loom-Story: <story key>
+       Loom-Run: <run id>
+
+   Loom's hook adds the same trailers to commits; do not add them to commits yourself.
 
 The stop hook checks that the work tree is clean, the branch is pushed, and an open pull request
 exists for it. It blocks the end of the run with what is missing; fix it and try again. Never
