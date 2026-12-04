@@ -2,7 +2,7 @@
 @echo off
 REM Loom kit hook shim, a polyglot that runs under cmd.exe and bash (the pattern
 REM of superpowers' hooks/run-hook.cmd). Usage: run-hook.cmd <event>
-REM   event = session-start | pre-tool-use | stop
+REM   event = session-start | pre-tool-use | post-tool-use | stop
 REM LOOM_ROLE unset or empty: exit 0, no output (a person's planning session).
 REM loom on PATH: run `loom kit hook <event>`, stdin passed through.
 REM loom missing: print the deny / block / plain reason, exit 0.

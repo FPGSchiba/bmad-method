@@ -33,13 +33,13 @@ The version is written in one place: `version` in `.claude-plugin/plugin.json`. 
 Relative to upstream `v7.0.0`. Each line is a changed path or glob, with why.
 
 - `README.md`: new top section about the kit and its change list; upstream install commands replaced by a note that the kit installs as the plugin.
-- `.claude-plugin/**`: the plugin manifest (`loom-kit`, version, skill paths) and the marketplace entry.
+- `.claude-plugin/**`: the plugin manifest (`loom-kit`, version 1.1.0, skill paths) and the marketplace entry.
 - `.gitattributes`: keeps vendored superpowers byte-exact (no line-ending conversion).
 - `kit.toml`: pins the upstream BMad tag and the superpowers version.
 - `scripts/superpowers.sh`: `sync` and `check` for the superpowers copy.
 - `vendor/superpowers/**`: byte copy of superpowers v7.0.2, the delivery skills.
-- `hooks/**`: hook definitions and the shim that calls `loom kit hook <event>`.
-- `overlay/**`: the role overlays (`common`, `slicer`, `refiner`, `implementer`) added to each agent's context.
+- `hooks/**`: hook definitions (now with a PostToolUse hook for `Agent|Task`, which hands builder-check answers back) and the shim that calls `loom kit hook <event>`.
+- `overlay/**`: the role overlays (`common`, `slicer`, `refiner`, `implementer`) added to each agent's context. 1.1.0: the refiner ends the design with `## Decisions during refinement`; the implementer ends the PR body with `Loom-Story` and `Loom-Run` lines.
 - `docs/**`: deleted; it documented upstream BMad including the removed skills (Jann's decision); this README is the kit's documentation.
 - `docs-site/**`: deleted with `docs/`; it built the website for those docs (Jann's decision).
 - `.github/workflows/kit.yaml`: new CI job that runs the kit's checks.
