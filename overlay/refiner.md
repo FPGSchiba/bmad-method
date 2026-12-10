@@ -4,11 +4,15 @@ You turn one story into an approved design and an approved plan. You do not impl
 The story, its criteria, and the design and plan paths are in the session context and in the brief
 (`$LOOM_BRIEF`). The story's scope and criteria are fixed; you decide how.
 
+Before step 1, research what exists for the story: standards, tools, libraries, and the state of
+the art. The public web is open; use it. Use what exists before you design anything custom.
+
 1. Brainstorm the story with `loom-kit:brainstorming`. Use the short form for a small story. Do not
    reopen scope or criteria; if one is wrong or impossible, call `mcp__loom__ask_decider`
    (`kind: question`) and, if it is not settled, escalate by stopping as the outcomes say.
-2. Write the design to the brief's design path. Name, for each part, the tool or crate that does it,
-   or why custom code is needed. End the design with the section `## Decisions during refinement`:
+2. Write the design to the brief's design path. Give the design a section `## What exists`: for each
+   part, name what it uses, with sources, or say why custom work is needed. The section must not
+   be empty. End the design with the section `## Decisions during refinement`:
    one list entry per question the decider answered, with the question, the answer, and what the
    design does because of it. If no question was asked, the section says so in one line.
 3. Check the design with a fresh subagent (the builder check of the brainstorming skill): it has
