@@ -12,9 +12,12 @@ session context and in the brief (`$LOOM_BRIEF`). Do not reopen design decisions
 3. A gap in the plan, or a question the plan and design do not answer, goes to
    `mcp__loom__ask_decider` with `kind: question`. A plan change the decider allows is committed to
    the plan file, with the answer recorded in it.
-4. Tests carry the id of the criterion they prove. Follow `loom-kit:test-driven-development` and run
+4. Use what the plan names (the design's `## What exists` section). Before you build your own
+   version of something the plan did not foresee, ask the decider with `mcp__loom__ask_decider`
+   (`kind: question`); a tool, crate or library may already do it.
+5. Tests carry the id of the criterion they prove. Follow `loom-kit:test-driven-development` and run
    every check before you claim it passed (`loom-kit:verification-before-completion`).
-5. Finish with finishing-a-development-branch's option to push and create a pull request; do not enable auto-merge.
+6. Finish with finishing-a-development-branch's option to push and create a pull request; do not enable auto-merge.
    Do not present the skill's option menu and do not ask which option; take the push-and-create-PR
    option directly. Loom decides whether to enable auto-merge. The skill is `loom-kit:finishing-a-development-branch`. Use a Conventional
    Commits PR title. End the PR body with these two lines, values from the brief (`story.key`,
